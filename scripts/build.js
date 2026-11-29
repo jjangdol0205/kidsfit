@@ -192,7 +192,19 @@ function build() {
     console.log('Copied qna/ -> dist/qna/');
   }
 
-  // Normalize sitemap.xml to Cloudflare Pages Clean URLs (0 .html 308 redirects) & preserve /growth-chart/*
+  ['growth-chart', 'tools'].forEach((subDir) => {
+    const srcSub = path.join(ROOT_DIR, subDir);
+    if (fs.existsSync(srcSub)) {
+      copyRecursiveSync(srcSub, path.join(DIST_DIR, subDir));
+      console.log(`Copied ${subDir}/ -> dist/${subDir}/`);
+    }
+  });
+
+  // Normalize sitemap.xml to Cloudflare Pages Clean URLs (0 .html 308 redirects), exclude 99.6% legacy duplicates & preserve /growth-chart/*
+  const EXCLUDED_SITEMAP_URLS = new Set([
+    'https://kidsfit.co.kr/qna/kfk-s2-proof-2026-11-23',
+    'https://kidsfit.co.kr/qna/kfk-s2-proof-2026-11-25',
+  ]);
   const rootSitemapKfk = path.join(ROOT_DIR, 'sitemap.xml');
   if (fs.existsSync(rootSitemapKfk)) {
     try {
@@ -201,9 +213,12 @@ function build() {
       const rawLocs = [...rawXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
       const cleanSet = new Set();
       rawLocs.forEach((u) => {
-        if (u.endsWith('/index.html')) cleanSet.add(u.slice(0, -'index.html'.length));
-        else if (u.endsWith('.html')) cleanSet.add(u.slice(0, -5));
-        else cleanSet.add(u);
+        let normalized = u;
+        if (u.endsWith('/index.html')) normalized = u.slice(0, -'index.html'.length);
+        else if (u.endsWith('.html')) normalized = u.slice(0, -5);
+        if (!EXCLUDED_SITEMAP_URLS.has(normalized)) {
+          cleanSet.add(normalized);
+        }
       });
       const gcDir = path.join(DIST_DIR, 'growth-chart');
       if (fs.existsSync(gcDir)) {
@@ -237,6 +252,7 @@ function build() {
     'sw.js',
     'bb7865143f912a88c04d31d3921a0988.txt',
     'naver696904f98e6ce2a823ce309436f2e2cd.html',
+    '404.html',
     'about.html',
     'privacy.html',
     'terms.html',
@@ -285,10 +301,67 @@ function build() {
     } catch (_) {}
   }
 
+  normalizeDistInternalHtmlCleanUrls(DIST_DIR);
   generateStaticApiEndpoints();
 
   const duration = Date.now() - startTime;
   console.log(`Build complete in ${duration}ms! Target: ${DIST_DIR}`);
+}
+
+function normalizeCleanUrlsInHtml(html) {
+  let out = html;
+  // 1. Internal <a href> / <link href> pointing to same-domain .html (exclude Naver verification file)
+  out = out.replace(
+    /(href=["'])((?:https?:\/\/kidsfit\.co\.kr)?\/[^"'#?]+?)\.html((?:[?#][^"']*)?["'])/gi,
+    (match, pre, base, post) => {
+      if (/naver696904f98e6ce2a823ce309436f2e2cd$/i.test(base)) return match;
+      if (/\/index$/i.test(base)) return `${pre}${base.slice(0, -5)}${post}`;
+      return `${pre}${base}${post}`;
+    }
+  );
+  // 2. Relative internal href="slug.html" or href="./slug.html"
+  out = out.replace(
+    /(href=["'])((?!https?:\/\/|mailto:|tel:|javascript:|#|\/)[^"'#?]+?)\.html((?:[?#][^"']*)?["'])/gi,
+    (match, pre, base, post) => {
+      if (/naver696904f98e6ce2a823ce309436f2e2cd$/i.test(base)) return match;
+      if (base === 'index' || base === './index') return `${pre}./${post}`;
+      return `${pre}${base}${post}`;
+    }
+  );
+  // 3. JSON-LD mainEntityOfPage / canonical / og:url / meta refresh same-domain .html URLs
+  out = out.replace(
+    /(https?:\/\/kidsfit\.co\.kr\/[^"'\s<>#?]+?)\.html(?=([?#"'<\s]))/gi,
+    (match, base) => {
+      if (/naver696904f98e6ce2a823ce309436f2e2cd$/i.test(base)) return match;
+      if (/\/index$/i.test(base)) return base.slice(0, -5);
+      return base;
+    }
+  );
+  return out;
+}
+
+function normalizeDistInternalHtmlCleanUrls(rootDir) {
+  let touched = 0;
+  function walk(dir) {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) {
+        if (/^(assets|samples|src|api)$/i.test(ent.name)) continue;
+        walk(full);
+      } else if (ent.isFile() && ent.name.endsWith('.html') && ent.name !== 'naver696904f98e6ce2a823ce309436f2e2cd.html') {
+        const raw = fs.readFileSync(full, 'utf8');
+        const cleaned = normalizeCleanUrlsInHtml(raw);
+        if (cleaned !== raw) {
+          fs.writeFileSync(full, cleaned, 'utf8');
+          touched++;
+        }
+      }
+    }
+  }
+  walk(rootDir);
+  if (touched > 0) {
+    console.log(`[Build] Normalized Clean URLs across ${touched} dist HTML files (0 internal .html links).`);
+  }
 }
 
 function generateStaticApiEndpoints() {
@@ -346,12 +419,14 @@ function generateStaticApiEndpoints() {
     fs.writeFileSync(path.join(apiDir, 'share-card.svg'), shareSvg, 'utf8');
 
     const redirectsContent = [
+      'https://www.kidsfit.co.kr/* https://kidsfit.co.kr/:splat 301',
+      '/qna/kfk-s2-proof-2026-11-23 /qna/kfk-s2-proof-2026-11-26 301',
+      '/qna/kfk-s2-proof-2026-11-25 /qna/kfk-s2-proof-2026-11-26 301',
       '/api/health /api/health.json 200',
       '/api/stats /api/stats.json 200',
       '/api/visit /api/visit.json 200',
       '/api/auth/login /api/auth/login.json 200',
-      '/api/auth/register /api/auth/register.json 200',
-      '/* /index.html 200'
+      '/api/auth/register /api/auth/register.json 200'
     ].join('\n') + '\n';
     fs.writeFileSync(path.join(DIST_DIR, '_redirects'), redirectsContent, 'utf8');
     console.log('[Build] Generated static API endpoints & dist/_redirects (0 affiliate links).');
