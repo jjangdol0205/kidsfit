@@ -83,6 +83,30 @@ export async function onRequest(context) {
     return Response.redirect('https://kidsfit.co.kr/growth-chart/', 301);
   }
 
+  // Member Vault direct entry (/vault -> 200 OK auto-open verified restore modal or unlocked Vault)
+  if (context.request.method === 'GET' && (p === '/vault' || p === '/vault/' || p === '/vault.html')) {
+    const assetUrl = new URL('/', url);
+    const baseResp = await context.env.ASSETS.fetch(new Request(assetUrl.toString(), context.request));
+    if (baseResp && baseResp.status === 200) {
+      const rw = new HTMLRewriter()
+        .on('head', {
+          element(el) {
+            el.append('<meta name="robots" content="noindex, nofollow">', { html: true });
+          },
+        })
+        .on('body', {
+          element(el) {
+            el.setAttribute('data-auto-open-vault', '1');
+          },
+        })
+        .transform(baseResp);
+      const vh = new Headers(rw.headers);
+      vh.set('X-Robots-Tag', 'noindex, nofollow');
+      vh.set('Cache-Control', 'no-store, max-age=0');
+      return new Response(rw.body, { status: 200, headers: vh });
+    }
+  }
+
   // Consolidate legacy duplicate proof essays to canonical 2026-11-26 clean URL (301)
   if (
     p === '/qna/kfk-s2-proof-2026-11-23' ||

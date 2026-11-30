@@ -155,6 +155,7 @@ function build() {
       'dc-school-ready-tool.js',
       'dc-share-card.js',
       'dc-ux-addons.js',
+      'dc-vault-ui-wrapper.js',
       'hq_member_crm_client.js',
       'kfk-atelier-app.js',
       'kfk-personalized-pdf.js',
