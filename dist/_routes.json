@@ -12,6 +12,8 @@
     "/contact",
     "/contact.html",
     "/qna/*",
+    "/guides",
+    "/guides/*",
     "/growth-chart/*",
     "/tools/*",
     "/sitemap.xml",

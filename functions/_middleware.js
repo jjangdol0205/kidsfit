@@ -78,6 +78,11 @@ export async function onRequest(context) {
   }
   const p = url.pathname.toLowerCase();
 
+  // Legacy /guides/ -> /growth-chart/ 301 redirect
+  if (p === '/guides' || p === '/guides/' || p.startsWith('/guides/')) {
+    return Response.redirect('https://kidsfit.co.kr/growth-chart/', 301);
+  }
+
   // Consolidate legacy duplicate proof essays to canonical 2026-11-26 clean URL (301)
   if (
     p === '/qna/kfk-s2-proof-2026-11-23' ||

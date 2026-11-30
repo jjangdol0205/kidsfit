@@ -347,7 +347,14 @@
     var sex = (p.sex === 'girl' || p.sex === 'F') ? 'girl' : 'boy';
     var ageInfo = computeExactAgeFromDob(p.birthYear, p.birthMonth, p.birthDay, nowOverride);
     var heightCm = clamp(Number(p.heightCm) || 138.8, 65, 205);
-    var weightKg = clamp(Number(p.weightKg) || 34.5, 7, 130);
+    var weightRawStr = (p.weightRawStr !== undefined && p.weightRawStr !== null)
+      ? String(p.weightRawStr).trim()
+      : (p.weightKg !== undefined && p.weightKg !== null && String(p.weightKg).trim() !== '' ? String(p.weightKg).trim() : '');
+    var weightEstimated = (typeof p.weightEstimated === 'boolean') ? p.weightEstimated : !weightRawStr;
+    var defaultWt = (typeof getKdcaMedianWeightKg === 'function' && typeof KDCA_MEDIAN_WT_BOY !== 'undefined')
+      ? getKdcaMedianWeightKg(sex, ageInfo.exactMonths)
+      : 34.5;
+    var weightKg = clamp(Number(p.weightKg) || defaultWt, 7, 130);
     var fatherCm = clamp(Number(p.fatherCm) || 174.0, 145, 205);
     var motherCm = clamp(Number(p.motherCm) || 161.0, 140, 190);
 
@@ -651,6 +658,8 @@
       birthDay: birthDay,
       heightCm: heightCm,
       weightKg: weightKg,
+      weightRawStr: weightRawStr,
+      weightEstimated: weightEstimated,
       fatherCm: fatherCm,
       motherCm: motherCm,
       bedtime: bedtimeEl ? bedtimeEl.value : 'before_2200',
@@ -1724,6 +1733,40 @@
           if (bdSelect) bdSelect.value = String(nowDt.getDate());
           updateStep1AgeReadout();
           updateStep2MphReadout();
+        }
+        if (qs.get('audit') === '1') {
+          var sampleNow = new Date();
+          var sampleProf = {
+            sex: 'boy',
+            birthYear: sampleNow.getFullYear() - 10,
+            birthMonth: 5,
+            birthDay: 15,
+            heightCm: 138.8,
+            weightKg: 35.0,
+            weightRawStr: '35.0',
+            weightEstimated: false,
+            fatherCm: 175.0,
+            motherCm: 162.0,
+            bedtime: 'around_2300',
+            breathing: 'nasal_calm',
+            nutrition: 'balanced',
+            lateSnack: false,
+            boneAgeMode: 'none',
+            baYears: 10,
+            baMonths: 0,
+            examYear: sampleNow.getFullYear(),
+            examMonth: sampleNow.getMonth() + 1,
+            posture: 'slouch_forward',
+            activity: 'active_jump',
+            pubertySign: 'normal_tempo',
+            recent6MoGainCm: 2.8
+          };
+          var sampleAnalysis = analyzeGrowthClock(sampleProf);
+          sampleAnalysis.profile = sampleProf;
+          state.lastAnalysis = sampleAnalysis;
+          renderScreen3Results(sampleAnalysis);
+          showScreen(3);
+          return;
         }
         if (qs.get('autostart') === '1' || Boolean(presetMap[qPreset])) {
           wantsAutoStart = true;
