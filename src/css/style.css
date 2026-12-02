@@ -730,7 +730,7 @@ body {
   font-weight: 500;
   color: var(--atelier-body);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition-property: transform, opacity, background-color, border-color, box-shadow; transition-duration: 180ms; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .atelier-chip:hover {
@@ -1256,3 +1256,137 @@ body {
     padding: 0 !important;
   }
 }
+
+/* ==========================================================================
+   2026-12-02 KFK BOUTIQUE PEDIATRIC ATELIER LUXURY CRAFT LAYER
+   - 2-font system: Nanum Myeongjo + Pretendard
+   - Mobile H1 31px / PC H1 40px, word-break: keep-all, zero <14px labels, 46px+ targets
+   ========================================================================== */
+*, *::before, *::after {
+  transition-property: none;
+}
+
+:root {
+  --font-serif: 'Nanum Myeongjo', Georgia, serif;
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --fs-h2: clamp(22px, 2.6vw, 26px);
+  --fs-body: 17px;
+  --fs-meta: 14.5px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body, button, input, textarea, select {
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+.atelier-headline,
+.atelier-letter-heading,
+.atelier-subheadline,
+.atelier-note-label,
+.editorial-art-caption,
+.atelier-promise-title,
+.atelier-brand-ko {
+  font-family: var(--font-serif);
+}
+
+.atelier-headline {
+  font-size: clamp(31px, 3.8vw, 41px);
+  line-height: 1.38;
+  letter-spacing: -0.028em;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+
+.atelier-letter-heading {
+  font-size: var(--fs-h2);
+  text-wrap: balance;
+}
+
+.atelier-letter p,
+.atelier-subheadline {
+  text-wrap: pretty;
+}
+
+.atelier-letter p {
+  max-width: 60ch;
+  font-size: var(--fs-body);
+  line-height: 1.86;
+}
+
+.atelier-brand,
+.atelier-header-link,
+.atelier-btn-primary,
+.atelier-btn-secondary,
+.checkin-tab-btn,
+.kfk-age-chip-btn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: transform, opacity, background-color, border-color, box-shadow, color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.atelier-brand {
+  padding: 4px 0;
+}
+
+.atelier-header-link {
+  font-size: var(--fs-meta);
+  padding: 10px 16px;
+  border-color: rgba(35, 31, 29, 0.16);
+}
+
+.atelier-btn-primary {
+  min-height: 54px;
+  border-radius: 10px;
+  font-size: var(--fs-body);
+  box-shadow: 0 1px 2px rgba(35, 31, 29, 0.08), 0 8px 20px -10px rgba(47, 82, 65, 0.30);
+}
+
+.atelier-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.atelier-brand-note,
+.atelier-note-label,
+.atelier-hero-reassurance,
+.editorial-art-caption,
+.editorial-quiet-meta,
+.atelier-promise-word,
+.atelier-signature span,
+.atelier-footer,
+.atelier-footer-disclaimer {
+  font-size: var(--fs-meta);
+  line-height: 1.62;
+}
+
+.atelier-promise-sheet,
+.atelier-card {
+  border-radius: 16px;
+  border: 1px solid rgba(35, 31, 29, 0.10);
+  box-shadow: 0 1px 2px rgba(35, 31, 29, 0.04), 0 12px 28px -14px rgba(35, 31, 29, 0.08);
+}
+
+@media (max-width: 680px) {
+  .atelier-main {
+    padding: 20px 18px 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
