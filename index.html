@@ -32,15 +32,15 @@
   <meta name="twitter:image" content="https://kidsfit.co.kr/assets/og/og-share-kfk-result.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F5241'/%3E%3Cpath d='M9 21 C13 18, 18 13, 23 9' fill='none' stroke='%23FAF7F2' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='9' r='2.2' fill='%23FAF7F2'/%3E%3C/svg%3E">
-  <link rel="manifest" href="manifest.json?v=20261128sw_61230510">
+  <link rel="manifest" href="manifest.json?v=20261128sw_ed89fc72">
   <meta name="theme-color" content="#FAF7F2">
-  <link rel="apple-touch-icon" href="samples/apple-touch-icon.png?v=20261128sw_61230510">
+  <link rel="apple-touch-icon" href="samples/apple-touch-icon.png?v=20261128sw_ed89fc72">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="src/css/style.css?v=20261128sw_61230510">
+  <link rel="stylesheet" href="src/css/style.css?v=20261128sw_ed89fc72">
 
   <script type="application/ld+json">
   {
@@ -70,8 +70,8 @@
   }
   </script>
 
-  <script src="/assets/csp/inline_2be194f573db.js?v=20261128sw_61230510"></script>
-  <script src="/assets/csp/csp-events.js?v=20261128sw_61230510"></script>
+  <script src="/assets/csp/inline_2be194f573db.js?v=20261128sw_ed89fc72"></script>
+  <script src="/assets/csp/csp-events.js?v=20261128sw_ed89fc72"></script>
   <style>
     /* OPTION_A_KFK_COMPACT_SCREEN3 */
     @media (max-width: 640px) {
@@ -160,7 +160,7 @@
 
         <aside class="editorial-opening-art" aria-label="거실 기둥에서 아이 키를 재어 보는 저녁 풍경">
           <figure class="editorial-art-frame">
-            <img src="samples/kfk-warm-story.jpg?v=20261128sw_61230510" width="920" height="920" alt="따뜻한 저녁 거실 기둥에 그어 둔 연필 눈금 앞에서 아이의 키를 살펴보는 모습">
+            <img src="samples/kfk-warm-story.jpg?v=20261128sw_ed89fc72" width="920" height="920" alt="따뜻한 저녁 거실 기둥에 그어 둔 연필 눈금 앞에서 아이의 키를 살펴보는 모습">
             <figcaption class="editorial-art-caption">
               거실 기둥에 연필로 키를 재어 보던 어느 저녁의 기록
             </figcaption>
@@ -639,6 +639,37 @@
           <div id="result-free-growth-clock-note" class="atelier-readout-box"></div>
         </div>
 
+        <!-- 1) 결과 직하단 첫 뷰포트 3초 무료 이메일 저장 카드 (#kfk-parent-habit-notebook / #kfk-passwordless-club-box) -->
+        <div id="kfk-parent-habit-notebook" class="atelier-save-club-card no-print" aria-label="내 맞춤 성장 진단표 및 2p 무료 성장수첩 체크리스트 PDF 즉시 이메일 보관" style="margin: 14px 0 18px; padding: 18px 18px; background: #F3F8F5; border: 1.5px solid #2F5241; border-radius: 12px;">
+          <span class="atelier-note-label" style="margin-bottom: 6px; color: #2F5241;">3초 무료 보관 &middot; 2p 성장수첩 체크리스트 PDF 즉시 발송</span>
+          <h3 class="step-question-title" style="font-size: 20px; margin-bottom: 6px;">내 맞춤 성장 진단표 + 2p 무료 성장수첩 체크리스트 PDF 즉시 이메일 보관</h3>
+          <p style="margin: 0 0 14px; font-size: 14.5px; line-height: 1.68; color: #3A3430;">
+            비밀번호&middot;회원가입 없이 이메일 주소만 남겨 두시면 방금 계산된 우리 아이 성장 진단표와 2p 무료 성장수첩 체크리스트 PDF를 메일함으로 바로 보내드립니다.
+          </p>
+
+          <div id="kfk-passwordless-club-box">
+            <div id="kfk-stepup-email-form-wrap">
+              <div id="kfk-stepup-email-error" class="atelier-error-msg" role="alert"></div>
+              <form id="kfk-stepup-email-form" data-csp-submit="h_f0152083842c">
+                <input type="text" id="kfk-stepup-hp-input" name="website_hp" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+                <div style="margin-bottom: 12px;">
+                  <label class="field-label" for="kfk-stepup-email-input">이메일 주소</label>
+                  <input type="email" id="kfk-stepup-email-input" class="atelier-input" style="background: #FFFFFF;" required placeholder="example@naver.com" autocomplete="email" />
+                </div>
+                <div style="display:none;" aria-hidden="true">
+                  <input type="text" id="kfk-stepup-nickname-input" class="atelier-input" maxlength="30" tabindex="-1" autocomplete="off" />
+                </div>
+                <button type="submit" id="btn-kfk-stepup-email-submit" class="atelier-btn-primary" style="width: 100%; min-height: 52px; background: #2F5241; color: #FFFFFF;">
+                  내 맞춤 성장 진단표 + 2p 체크리스트 PDF 무료 받아두기 &rarr;
+                </button>
+              </form>
+              <p class="field-subnote" style="margin-top: 8px; text-align: center;">
+                비밀번호 없음 &middot; 광고성 스팸 발송 없음 &middot; 메일 하단에서 언제든 수신 해지 가능
+              </p>
+            </div>
+            <div id="kfk-email-saved-banner" class="atelier-email-saved-banner" style="display: none;"></div>
+          </div>
+        </div>
 
         <!-- 유료 결제 확인 시 열리는 전체 정밀 리포트 화면 -->
         <div id="kfk-full-unlocked-report" class="full-report-section" style="display: none;" aria-label="열람 중인 정밀 성장·뼈나이 리포트">
@@ -720,18 +751,18 @@
               <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;">블러 썸네일</span>
             </div>
             <div style="position:relative;border-radius:6px;overflow:hidden;border:1px solid #DFD7CC;">
-              <img src="/assets/kfk_pdf_p1_blur.png?v=20261128sw_61230510" alt="질병관리청 2017 기준 우리 아이 4페이지 정밀 성장 보고서 PDF 1쪽 블러 미리보기" width="780" height="520" loading="lazy" style="display:block;width:100%;max-height:175px;object-fit:cover;object-position:top center;">
+              <img src="/assets/kfk_pdf_p1_blur.png?v=20261128sw_ed89fc72" alt="질병관리청 2017 기준 우리 아이 4페이지 정밀 성장 보고서 PDF 1쪽 블러 미리보기" width="780" height="520" loading="lazy" style="display:block;width:100%;max-height:175px;object-fit:cover;object-position:top center;">
               <div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:linear-gradient(180deg, rgba(250,247,242,0.05) 0%, rgba(250,247,242,0.84) 100%);">
                 <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#1B4332;color:#FFFFFF;font-size:12px;font-weight:800;box-shadow:0 4px 10px rgba(27,67,50,0.28);">뼈나이 보정 예상키 &middot; 30일 냉장고 달력 &mdash; 아래 패스에서 즉시 개방</span>
               </div>
             </div>
           </div>
 
-          <!-- 결제 버튼 바로 위: 2p 무료 샘플 PDF 미리보기 바 -->
-          <div id="kfk-sample-above-cta" style="margin:0 0 12px;padding:9px 12px;background:#FAF7F2;border:1px solid #2F5241;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-            <span style="font-size:13px;color:#2C2724;"><strong>결제 전 먼저 확인:</strong> 소아과 질문지 &middot; 30일 달력 포함 2p 무료 샘플</span>
-            <a href="/assets/downloads/kfk_sample_2p.pdf" target="_blank" rel="noopener" class="atelier-btn-secondary" style="text-decoration:none;border-color:#2F5241;color:#2F5241;background:#FFFFFF;font-weight:700;padding:6px 12px;min-height:36px;font-size:12.5px;display:inline-flex;align-items:center;">
-              2p 무료 샘플 PDF 미리보기 &rarr;
+          <!-- 결제 버튼 바로 위: 즉시 열람 안내 & 2p 무료 샘플 PDF 선확인 바 -->
+          <div id="kfk-sample-above-cta" style="margin:0 0 12px;padding:11px 14px;background:#FAF7F2;border:1.5px solid #2F5241;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:13.5px;color:#2C2724;line-height:1.55;"><strong>결제 즉시 맞춤 성장 리포트 열람 가능 &middot; 결제 전 2페이지 무료 샘플 PDF 선확인</strong></span>
+            <a href="/assets/downloads/kfk_sample_2p.pdf" target="_blank" rel="noopener" class="atelier-btn-secondary" style="text-decoration:none;border-color:#2F5241;color:#2F5241;background:#FFFFFF;font-weight:700;padding:6px 12px;min-height:38px;font-size:12.5px;display:inline-flex;align-items:center;">
+              2p 무료 샘플 PDF 먼저 보기 &rarr;
             </a>
           </div>
 
@@ -815,39 +846,6 @@
           </p>
         </div>
 
-        <div style="margin-top:16px;">
-<!-- 1) 자연스러운 무비밀번호 이메일 요약 저장 카드 (#kfk-parent-habit-notebook / #kfk-passwordless-club-box) -->
-        <div id="kfk-parent-habit-notebook" class="atelier-save-club-card no-print" aria-label="방금 계산된 내 맞춤 수치표 및 2p 샘플 PDF 무료 이메일 보관">
-          <span class="atelier-note-label" style="margin-bottom: 8px;">무료 결과 보관 · 2p 샘플 PDF 즉시 발송</span>
-          <h3 class="step-question-title" style="font-size: 21px; margin-bottom: 8px;">방금 계산된 내 맞춤 수치표 + 2p 샘플 PDF 내 이메일로 무료 받아두기</h3>
-          <p style="margin: 0 0 18px; font-size: 15px; line-height: 1.72; color: var(--atelier-muted);">
-            비밀번호·회원가입 없이 이메일 주소만 남겨 두시면 방금 계산된 우리 아이 맞춤 수치표와 2p 무료 샘플 PDF를 메일함으로 바로 보내드립니다.
-          </p>
-
-          <div id="kfk-passwordless-club-box">
-            <div id="kfk-stepup-email-form-wrap">
-              <div id="kfk-stepup-email-error" class="atelier-error-msg" role="alert"></div>
-              <form id="kfk-stepup-email-form" data-csp-submit="h_f0152083842c">
-                <input type="text" id="kfk-stepup-hp-input" name="website_hp" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
-                <div style="margin-bottom: 14px;">
-                  <label class="field-label" for="kfk-stepup-email-input">이메일 주소</label>
-                  <input type="email" id="kfk-stepup-email-input" class="atelier-input" style="background: #FFFFFF;" required placeholder="example@naver.com" autocomplete="email" />
-                </div>
-                <div style="display:none;" aria-hidden="true">
-                  <input type="text" id="kfk-stepup-nickname-input" class="atelier-input" maxlength="30" tabindex="-1" autocomplete="off" />
-                </div>
-                <button type="submit" id="btn-kfk-stepup-email-submit" class="atelier-btn-secondary" style="width: 100%; min-height: 52px; background: #FFFFFF;">
-                  방금 계산된 내 맞춤 수치표 + 2p 샘플 PDF 내 이메일로 무료 받아두기 &rarr;
-                </button>
-              </form>
-              <p class="field-subnote" style="margin-top: 10px; text-align: center;">
-                비밀번호 없음 &middot; 광고성 스팸 발송 없음 &middot; 메일 하단에서 언제든 수신 해지 가능
-              </p>
-            </div>
-            <div id="kfk-email-saved-banner" class="atelier-email-saved-banner" style="display: none;"></div>
-          </div>
-        </div>
-        </div>
         <details id="kfk-more-details-accordion" class="kfk-details-accordion no-print">
           <summary><span>가격 등급별 개방 항목 상세 &amp; 4단계 안내 펼쳐보기</span><span>&#9662;</span></summary>
           <div style="margin-top:10px;">
@@ -1042,11 +1040,11 @@
     </div>
   </div>
 
-  <script src="src/js/hq_member_crm_client.js?v=20261128sw_61230510" defer></script>
-  <script src="src/js/kfk-personalized-pdf.js?v=20261128sw_61230510" defer></script>
-  <script src="src/js/kfk-atelier-app.js?v=20261128sw_61230510" defer></script>
-  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_61230510"></script>
-  <script defer src="/src/js/dc-share-card.js?v=20261128sw_61230510"></script>
-  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_61230510"></script>
+  <script src="src/js/hq_member_crm_client.js?v=20261128sw_ed89fc72" defer></script>
+  <script src="src/js/kfk-personalized-pdf.js?v=20261128sw_ed89fc72" defer></script>
+  <script src="src/js/kfk-atelier-app.js?v=20261128sw_ed89fc72" defer></script>
+  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_ed89fc72"></script>
+  <script defer src="/src/js/dc-share-card.js?v=20261128sw_ed89fc72"></script>
+  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_ed89fc72"></script>
 </body>
 </html>

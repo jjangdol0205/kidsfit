@@ -1214,6 +1214,34 @@
     } catch (_) {}
   }
 
+  function isInAppWebView() {
+    try {
+      var ua = String((global.navigator && global.navigator.userAgent) || '');
+      return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|BAND\//i.test(ua);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function normalizeInAppLatpeedLinks() {
+    if (typeof document === 'undefined' || !isInAppWebView()) return 0;
+    var count = 0;
+    try {
+      var links = document.querySelectorAll('[data-kfk-paid-ebook="1"], a[href*="latpeed.com"]');
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        if (a && a.tagName === 'A') {
+          if (a.getAttribute('target') === '_blank') {
+            a.removeAttribute('target');
+          }
+          a.setAttribute('data-inapp-sametab', '1');
+          count += 1;
+        }
+      }
+    } catch (_) {}
+    return count;
+  }
+
   function openKfkLatpeedCheckout(tierKey, opts) {
     var tier = (tierKey === 'tier3') ? 'tier3' : ((tierKey === 'tier2') ? 'tier2' : 'tier1');
     try {
@@ -1241,6 +1269,10 @@
         : String(cfg.TIER1_9900_URL || cfg.LATPEED_LIVE_URL || 'https://www.latpeed.com/products/daMaP').trim());
 
     if (targetUrl && !(opts && opts.skipWindowOpen)) {
+      if (isInAppWebView() && global.location) {
+        global.location.href = targetUrl;
+        return;
+      }
       var win = null;
       try { win = global.open(targetUrl, '_blank', 'noopener,noreferrer'); } catch (_) {}
       if (!win && global.location) {
@@ -1692,6 +1724,7 @@
           return;
         }
       }
+      normalizeInAppLatpeedLinks();
       if (search) {
         var qs = new URLSearchParams(search);
         var urlPrevH = Number(qs.get('prev_h') || 0);
@@ -1951,6 +1984,8 @@
     reopenEmailSaveForm: reopenEmailSaveForm,
     submitEmailForBasicSummary: submitEmailForBasicSummary,
     openKfkLatpeedCheckout: openKfkLatpeedCheckout,
+    isInAppWebView: isInAppWebView,
+    normalizeInAppLatpeedLinks: normalizeInAppLatpeedLinks,
     switchCheckinTab: switchCheckinTab,
     verifyAndUnlockKfkPaidPass: verifyAndUnlockKfkPaidPass,
     requestKfkOtp: requestKfkOtp,
