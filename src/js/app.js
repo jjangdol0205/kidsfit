@@ -973,23 +973,21 @@
     }
   }
 
-  // 7-2. Share Prescription Handler
+  // 7-2. Share Growth Summary Handler
   function handleSharePrescription() {
     const lms = GrowthEngine ? GrowthEngine.getLmsForMonth(state.profile.gender, state.profile.ageMonths) : { L: 1, M: 100, S: 0.04 };
     const kdca = GrowthEngine ? GrowthEngine.calculateKdcaPercentile(state.profile.currentHeight, lms.L, lms.M, lms.S) : { topPercent: 30 };
     const mph = GrowthEngine ? GrowthEngine.calculateMph(state.profile.fatherHeight, state.profile.motherHeight, state.profile.gender) : 170;
     const pred = GrowthEngine ? GrowthEngine.calculateHeightPrediction(mph, state.profile.habits, state.profile.pubertyStage) : { potentialHeight: 178 };
-    const outing = WeekendCurator ? WeekendCurator.getWeekendOuting(state.profile.region, state.profile.interest) : { destination: '어린이박물관' };
 
     const isEnShare = typeof document !== 'undefined' && document.documentElement && (document.documentElement.lang === 'en' || (typeof document.documentElement.getAttribute === 'function' && document.documentElement.getAttribute('data-edition') === 'global-paid'));
-    const childGender = state.profile.gender === 'boy' ? (isEnShare ? 'Boy' : '남아') : (isEnShare ? 'Girl' : '여아');
     const text = isEnShare
-      ? `✨ KidsFit Clinical Growth Report (${state.profile.ageMonths} mos ${childGender}): Top ${kdca.topPercent}% on US CDC Growth Charts! With clinical optimization, projected adult height reaches ${pred.potentialHeight} cm (${Math.floor((pred.potentialHeight / 2.54) / 12)}'${Math.round((pred.potentialHeight / 2.54) % 12)}")! 👉 https://kidsfit.co.kr`
-      : `💌 여보! 방금 우리 아이(만 ${state.profile.ageMonths}개월 ${childGender}) 질병관리청 성장도표 진단해봤는데, 또래 상위 ${kdca.topPercent}%래!\n골든타임 관리하면 최대 ${pred.potentialHeight}cm까지 클 수 있대!\n이번 주말엔 [${outing.destination}] 같이 가보자 👉 https://kidsfit.co.kr`;
+      ? `Just checked our child's height curve — around top ${kdca.topPercent}% with projected height near ${pred.potentialHeight} cm. Thought we could look at it together.\nhttps://kidsfit.co.kr`
+      : `방금 우리 아이 키 성장도표로 확인해 봤는데 또래 상위 ${kdca.topPercent}%, 예상 키는 ${pred.potentialHeight}cm 정도로 나오네. 시간 될 때 같이 봐봐\nhttps://kidsfit.co.kr`;
 
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        alert(isEnShare ? 'Your child\'s clinical report summary link has been copied to the clipboard!' : '카톡 공유용 맞춤 처방전 메시지가 클립보드에 복사되었습니다!\n카카오톡 대화창에 붙여넣기(Ctrl+V) 해주세요.');
+        alert(isEnShare ? 'Summary copied! Paste it into a message to share.' : '공유 문구가 복사되었습니다. 카톡이나 문자에 바로 붙여넣어 보내세요.');
       }).catch(() => {
         alert(text);
       });

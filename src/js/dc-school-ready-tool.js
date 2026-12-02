@@ -4,7 +4,7 @@
   function buildCleanShareUrl(rawUrl, extraParams) {
     var base = String(rawUrl || (window.location.origin + window.location.pathname));
     var u = new URL(base);
-    ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache'].forEach(function (k) {
+    ['internal_check', 'owner_device', 'internal_test', 'smoke_test', 'nocache', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
       u.searchParams.delete(k);
     });
     if (extraParams && typeof extraParams === 'object') {
@@ -26,9 +26,8 @@
         }
       }
     } catch (_) {}
-    if (vid) u.searchParams.set('ref', vid);
-    if (!u.searchParams.get('utm_source')) u.searchParams.set('utm_source', 'referral');
-    if (!u.searchParams.get('utm_medium')) u.searchParams.set('utm_medium', 'share');
+    var shortRef = String(vid || '').replace(/[^a-zA-Z0-9]/g, '').slice(-8);
+    if (shortRef) u.searchParams.set('ref', shortRef);
     return u.toString();
   }
   window.__dcBuildCleanShareUrl = buildCleanShareUrl;
@@ -152,11 +151,11 @@
         var pctTxt = (document.getElementById('kfkOutPct') || {}).textContent || '';
         triggerOneTouchShare(
           'KFK',
-          '2027 예비 초1 (2020년생) 평균키 & 영유아검진 차수 계산기 | 키즈핏',
-          '우리 아이 입학 전 키 점검 결과(' + pctTxt + ') — 아빠·엄마 함께 확인해 보세요:',
+          '예비 초1 평균키·영유아검진 시기 확인 | 키즈핏',
+          '우리 아이 입학 전 평균키랑 영유아검진 시기 확인해 봤는데(' + pctTxt + ') 깔끔하게 나오네. 한번 같이 봐봐',
           'https://kidsfit.co.kr/tools/school-ready-growth',
           document.getElementById('kfkSeasonalShareToast'),
-          '예상키 점검 카드 링크가 복사되었습니다! 배우자·가족 카톡에 붙여넣어 보내세요.'
+          '링크가 복사되었습니다. 카톡이나 문자에 바로 붙여넣어 보내세요.'
         );
       });
     }
