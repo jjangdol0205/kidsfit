@@ -1104,7 +1104,8 @@
       if (isEmailSaved) {
         savedBannerEl.innerHTML =
           '<strong>' + escHtml(savedEmailAddr) + ' 주소로 맞춤 성장 요약 저장 및 월간 성장 리포트 안내 등록이 완료되었습니다.</strong> ' +
-          '<button type="button" class="atelier-text-btn" style="margin-left:8px;" data-csp-act="kfk-reopen-email">이메일 변경</button>';
+          '<button type="button" class="atelier-text-btn" style="margin-left:8px;" data-csp-act="kfk-reopen-email">이메일 변경</button>' +
+          '<div style="margin-top:10px;"><a href="/assets/downloads/kfk_sample_2p.pdf" target="_blank" rel="noopener" class="atelier-btn-secondary" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;font-size:13.5px;font-weight:800;border-color:#2F5241;color:#2F5241;background:#FFFFFF;text-decoration:none;">2p 무료 체크리스트 PDF 지금 바로 열기 &rarr;</a></div>';
       }
     }
 
@@ -1217,7 +1218,7 @@
   function isInAppWebView() {
     try {
       var ua = String((global.navigator && global.navigator.userAgent) || '');
-      return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|BAND\//i.test(ua);
+      return /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|BAND\/|YouTube|GSA\/|Pinterest|Threads|Barcelona|;\s*wv\)|WebView/i.test(ua);
     } catch (_) {
       return false;
     }
@@ -1244,11 +1245,14 @@
 
   function openKfkLatpeedCheckout(tierKey, opts) {
     var tier = (tierKey === 'tier3') ? 'tier3' : ((tierKey === 'tier2') ? 'tier2' : 'tier1');
+    // Deduplicate checkout_click telemetry: <a> links to latpeed.com (opts.skipWindowOpen=true) are already tracked once by hq_member_crm_client.js with value-ladder tags (step2_low/step3_core/step4_premium)
+    var shouldTrackDirect = !(opts && opts.skipWindowOpen);
     try {
       var nowCcTs = Date.now();
-      if ((!global.__kfkLastCheckoutTrackTs || nowCcTs - global.__kfkLastCheckoutTrackTs > 800) && global.DreamCompanyCRM && typeof global.DreamCompanyCRM.trackFunnelEvent === 'function') {
+      if (shouldTrackDirect && (!global.__kfkLastCheckoutTrackTs || nowCcTs - global.__kfkLastCheckoutTrackTs > 800) && global.DreamCompanyCRM && typeof global.DreamCompanyCRM.trackFunnelEvent === 'function') {
         global.__kfkLastCheckoutTrackTs = nowCcTs;
-        global.DreamCompanyCRM.trackFunnelEvent('KFK', 'checkout_click', { event_meta: tier });
+        var stepMeta = tier === 'tier3' ? 'step4_premium' : (tier === 'tier2' ? 'step3_core' : 'step2_low');
+        global.DreamCompanyCRM.trackFunnelEvent('KFK', 'checkout_click', { event_meta: stepMeta });
       }
     } catch (_) {}
     try {

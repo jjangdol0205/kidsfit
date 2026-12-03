@@ -14,6 +14,8 @@ const SLUG_MAP = {
   "yt-chart": "https://kidsfit.co.kr/growth-chart/?utm_source=youtube&utm_medium=video&utm_campaign=go_yt_chart",
   "ig": "https://kidsfit.co.kr/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig",
   "ig-b": "https://kidsfit.co.kr/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig&utm_content=slot_b_flowchar",
+  "pdf": "https://kidsfit.co.kr/?utm_source=sample_pdf&utm_medium=pdf&utm_campaign=go_pdf#btn-start-atelier-hero",
+  "pdf-pass": "https://kidsfit.co.kr/?utm_source=sample_pdf&utm_medium=pdf&utm_campaign=go_pdf_pass#kfk-latpeed-ebook-slot",
   "share": "https://kidsfit.co.kr/?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
 };
 const DEFAULT_PREFIX = "https://kidsfit.co.kr/?utm_source=go_link&utm_medium=referral&utm_campaign=";
