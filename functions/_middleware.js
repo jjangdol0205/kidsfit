@@ -117,6 +117,11 @@ export async function onRequest(context) {
     return Response.redirect('https://kidsfit.co.kr/qna/kfk-s2-proof-2026-11-26', 301);
   }
 
+  // Consolidate duplicate smartphone/shorts dopamine topic-20 -> canonical topic-09 (301)
+  if (p === '/qna/topic-20' || p === '/qna/topic-20/' || p === '/qna/topic-20.html') {
+    return Response.redirect('https://kidsfit.co.kr/qna/topic-09', 301);
+  }
+
   const isBlockedDotfile = p.startsWith('/.') && !p.startsWith('/.well-known/');
   const isBlockedPrefix = BLOCKED_PREFIXES.some((pre) => p === pre || p.startsWith(pre));
   if (BLOCKED_EXACT.has(p) || isBlockedDotfile || isBlockedPrefix) {

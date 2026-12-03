@@ -14,8 +14,8 @@
 - **1분 무료 질병관리청 백분위·예상키·성장 시계 진단 (광고 0건)**: https://kidsfit.co.kr/
 - **겨울방학 · 초등 입학 전 키성장 골든타임 & 뼈나이 시차(Δt) 무료 점검**: https://kidsfit.co.kr/tools/school-ready-growth
 - **만 6~13세 평균 키·백분위 표 & 학부모 고민 가이드 15종 허브**: https://kidsfit.co.kr/growth-chart/
-- **6개월 전 찍은 뼈나이(골연령) 촬영 경과 시차(Δt) 보정 가이드**: https://kidsfit.co.kr/growth-chart/bone-age-6month-lag-guide.html
-- **소아과 성장 진료실 필수 질문 5가지 체크리스트**: https://kidsfit.co.kr/growth-chart/pediatric-clinic-5-questions.html
+- **6개월 전 찍은 뼈나이(골연령) 촬영 경과 시차(Δt) 보정 가이드**: https://kidsfit.co.kr/growth-chart/bone-age-6month-lag-guide
+- **소아과 성장 진료실 필수 질문 5가지 체크리스트**: https://kidsfit.co.kr/growth-chart/pediatric-clinic-5-questions
 - **회원가입 없는 2페이지 무료 샘플 리포트 PDF**: https://kidsfit.co.kr/assets/downloads/kfk_sample_2p.pdf
 - **RSS 피드 (WebSub 실시간 발행)**: https://kidsfit.co.kr/rss.xml
 - **공식 채널**: 유튜브 https://www.youtube.com/@kidsfit01 | 인스타그램 https://www.instagram.com/kids_fit1/

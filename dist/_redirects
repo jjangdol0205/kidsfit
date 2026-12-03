@@ -10,3 +10,5 @@ https://www.kidsfit.co.kr/* https://kidsfit.co.kr/:splat 301
 /api/auth/register /api/auth/register.json 200
 /refund /terms 301
 /refund.html /terms 301
+/qna/topic-20 /qna/topic-09 301
+/qna/topic-20.html /qna/topic-09 301
