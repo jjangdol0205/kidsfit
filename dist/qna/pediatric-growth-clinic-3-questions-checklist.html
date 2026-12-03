@@ -48,7 +48,7 @@
     <h2>오늘 바로 해보는 3단계 체크</h2>
     <ol><li>병원 가기 전날, kidsfit.co.kr 무료 1분 진단으로 질병관리청 표준키 대비 백분위를 확인해 두세요.</li><li>위 3가지 질문과 최근 6개월 키 기록을 휴대폰 메모장이나 출력본에 적어 가세요.</li><li>진료 후 받아온 뼈나이 수치를 입력해 시차(Δt) 보정 예상키와 저녁 수면 루틴을 꾸준히 관리해 보세요.</li></ol>
 
-    <div class="share-bar" style="margin:24px 0;padding:16px;border:1.5px solid #1B4332;border-radius:12px;background:#FFFDF5;display:flex;flex-wrap:wrap;gap:10px;"><button type="button" onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else{navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='링크 복사 완료'}" style="padding:12px 18px;background:#1B4332;color:#FFF;border:none;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;">카톡·문자로 바로 나누기</button><a href="sms:?body=성장클리닉 10만 원 진료 후 후회 없도록 미리 적어가는 소아과 질문 3가지%20https://kidsfit.co.kr/qna/pediatric-growth-clinic-3-questions-checklist" style="padding:12px 18px;background:#FFF;color:#1B4332;border:1.5px solid #1B4332;text-decoration:none;border-radius:10px;font-weight:800;font-size:16px;">문자로 보내기</a><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);this.textContent='주소 복사 완료'" style="padding:12px 18px;background:#FFF;color:#1B4332;border:1.5px solid #1B4332;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;">링크 복사</button></div>
+    <div class="share-bar" style="margin:24px 0;padding:16px;border:1.5px solid #1B4332;border-radius:12px;background:#FFFDF5;display:flex;flex-wrap:wrap;gap:10px;"><button type="button" data-kfk-share="native" style="padding:10px 16px;border-radius:8px;border:1.5px solid #1B4332;background:#1B4332;color:#FFFFFF;font-weight:700;cursor:pointer;">공유하기</button><button type="button" data-kfk-share="copy" style="padding:10px 16px;border-radius:8px;border:1.5px solid #1B4332;background:#FFFFFF;color:#1B4332;font-weight:700;cursor:pointer;">주소 복사</button></div>
 
     <h2>자주 묻는 질문</h2>
     <div style='margin:14px 0;'><strong>Q. 형제자매가 둘 이상인데 같이 관리할 수 있나요?</strong><p style='margin:6px 0 0;'>A. 네, 39,000원 12개월 가족 마스터 패스는 최대 4명 형제자매의 사계절 성장속도와 소아과 브리핑 PDF를 한 번에 관리할 수 있어요.</p></div><div style='margin:14px 0;'><strong>Q. 질병관리청 성장도표는 몇 년 기준인가요?</strong><p style='margin:6px 0 0;'>A. 대한민국 질병관리청(KDCA) 2017 공식 소아청소년 성장도표 기준을 엄격히 사용해요.</p></div>
@@ -62,5 +62,6 @@
       <p><a href="https://kidsfit.co.kr" style="color:#1B4332;font-weight:700;">← 키즈핏 성장 아틀리에</a></p>
     </footer>
   </main>
+  <script src="/assets/csp/kfk-qna-csp.js?v=20261203dr" defer></script>
 </body>
 </html>

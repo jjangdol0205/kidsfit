@@ -1,0 +1,12 @@
+https://www.kidsfit.co.kr/* https://kidsfit.co.kr/:splat 301
+/guides /growth-chart/ 301
+/guides/* /growth-chart/ 301
+/qna/kfk-s2-proof-2026-11-23 /qna/kfk-s2-proof-2026-11-26 301
+/qna/kfk-s2-proof-2026-11-25 /qna/kfk-s2-proof-2026-11-26 301
+/api/health /api/health.json 200
+/api/stats /api/stats.json 200
+/api/visit /api/visit.json 200
+/api/auth/login /api/auth/login.json 200
+/api/auth/register /api/auth/register.json 200
+/refund /terms 301
+/refund.html /terms 301

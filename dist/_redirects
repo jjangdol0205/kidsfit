@@ -8,3 +8,5 @@ https://www.kidsfit.co.kr/* https://kidsfit.co.kr/:splat 301
 /api/visit /api/visit.json 200
 /api/auth/login /api/auth/login.json 200
 /api/auth/register /api/auth/register.json 200
+/refund /terms 301
+/refund.html /terms 301
