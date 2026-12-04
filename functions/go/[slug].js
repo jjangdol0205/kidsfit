@@ -16,6 +16,9 @@ const SLUG_MAP = {
   "ig-b": "https://kidsfit.co.kr/?utm_source=instagram&utm_medium=social&utm_campaign=go_ig&utm_content=slot_b_flowchar",
   "pdf": "https://kidsfit.co.kr/?utm_source=sample_pdf&utm_medium=pdf&utm_campaign=go_pdf#btn-start-atelier-hero",
   "pdf-pass": "https://kidsfit.co.kr/?utm_source=sample_pdf&utm_medium=pdf&utm_campaign=go_pdf_pass#kfk-latpeed-ebook-slot",
+  "clip": "https://kidsfit.co.kr/?utm_source=naver_clip&utm_medium=video&utm_campaign=go_clip",
+  "blog": "https://kidsfit.co.kr/?utm_source=naver_blog&utm_medium=editorial&utm_campaign=go_blog",
+  "kakao": "https://kidsfit.co.kr/?utm_source=kakaotalk&utm_medium=social&utm_campaign=go_kakao",
   "share": "https://kidsfit.co.kr/?utm_source=share_card&utm_medium=referral&utm_campaign=go_share"
 };
 const DEFAULT_PREFIX = "https://kidsfit.co.kr/?utm_source=go_link&utm_medium=referral&utm_campaign=";
