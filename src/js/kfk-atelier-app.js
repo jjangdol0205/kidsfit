@@ -20,6 +20,9 @@
   var EMAIL_UNLOCK_KEY = 'kfk_email_summary_unlocked_v1';
   var PAID_PASS_KEY = 'kfk_paid_pass_v1';
   var VELOCITY_LOGS_KEY = 'kfk_vip_velocity_logs_v1';
+  var SIBLINGS_KEY = 'kfk_siblings_v1';
+  var ACTIVE_SIBLING_KEY = 'kfk_active_sibling_idx_v1';
+  var MAX_SIBLINGS = 4;
 
   // Official KDCA 2017 Pediatric Growth Standards (12~240 months, Height & Weight LMS + Percentiles)
   var KDCA_2017 = {
@@ -1138,6 +1141,12 @@
       if (unlockedReport) unlockedReport.style.display = 'none';
     }
 
+    // Update +30d morning height calendar Google Calendar href dynamically
+    try {
+      var gcalEl = document.getElementById('btn-kfk-gcal-d30');
+      if (gcalEl) gcalEl.href = buildKfkD30GoogleCalUrl(analysis);
+    } catch (_) {}
+
     // Pre-fill monthly velocity check-in child defaults from survey
     var vipSexEl = document.getElementById('kfk-vip-sex');
     var vipAgeEl = document.getElementById('kfk-vip-age');
@@ -1145,6 +1154,15 @@
     if (vipSexEl) vipSexEl.value = analysis.sex === 'girl' ? 'F' : 'M';
     if (vipAgeEl) vipAgeEl.value = String(clamp(analysis.ageYears, 2, 18));
     if (vipPrevHEl && !vipPrevHEl.value) vipPrevHEl.value = String(analysis.heightCm.toFixed(1));
+
+    // Sync active sibling profile and mount 4-sibling switcher bars
+    try {
+      if (savedProf && savedProf.heightCm >= 65) {
+        syncActiveSiblingRecord(savedProf);
+      }
+      renderKfkSiblingBar('kfk-report-sibling-bar');
+      renderKfkSiblingBar('kfk-checkin-sibling-bar');
+    } catch (_) {}
   }
 
   function populateFullUnlockedReportDom(analysis, paidPass) {
@@ -1299,7 +1317,7 @@
       if (msgEl) {
         msgEl.style.display = 'block';
         msgEl.style.color = '#9B3B32';
-        msgEl.textContent = '30일 월간 성장 기록장 및 졸업장 앨범은 2등급(19,900원) 구매 인증 완료 후 이용하실 수 있습니다.';
+        msgEl.textContent = '30일 월간 성장 기록장 및 졸업장 앨범은 2등급(19,900원)·3등급(39,000원) 구매 인증 완료 후 이용하실 수 있습니다.';
       }
       isTracker = false;
     }
@@ -1307,6 +1325,9 @@
     if (btnTracker) btnTracker.classList.toggle('is-active', isTracker);
     if (paneRestore) paneRestore.style.display = isTracker ? 'none' : 'block';
     if (paneTracker) paneTracker.style.display = isTracker ? 'block' : 'none';
+    if (isTracker) {
+      try { renderKfkSiblingBar('kfk-checkin-sibling-bar'); } catch (_) {}
+    }
   }
 
   function verifyAndUnlockKfkPaidPass(ev) {
@@ -1405,7 +1426,7 @@
     var paidCheck = getVerifiedPaidPass();
     if (!paidCheck || (paidCheck.tier !== 'tier2' && paidCheck.tier !== 'tier3')) {
       var outGuard = document.getElementById('kfk-vip-velocity-output');
-      if (outGuard) { outGuard.style.display = 'block'; outGuard.innerHTML = '<span style="color:#9B3B32;">2등급(19,900원) 구매 인증 완료 후 월간 성장속도 판독기를 이용하실 수 있습니다.</span>'; }
+      if (outGuard) { outGuard.style.display = 'block'; outGuard.innerHTML = '<span style="color:#9B3B32;">2등급(19,900원)·3등급(39,000원) 구매 인증 완료 후 월간 성장속도 판독기를 이용하실 수 있습니다.</span>'; }
       return false;
     }
     var email = String((document.getElementById('kfk-vip-checkin-email') || {}).value || '').trim().toLowerCase();
@@ -1449,8 +1470,10 @@
     var renderVelocityResult = function (res) {
       if (!outEl || !res) return;
       var logsForChart = [];
+      var childLogsKey = getChildVelocityLogsKey();
+      var activeSibLabel = getActiveSiblingLabel();
       try {
-        var rawLogs = safeGetStorage(VELOCITY_LOGS_KEY);
+        var rawLogs = safeGetStorage(childLogsKey);
         var logs = rawLogs ? JSON.parse(rawLogs) : [];
         if (!Array.isArray(logs)) logs = [];
         logs.push({
@@ -1461,7 +1484,7 @@
           annVel: res.annualized_cm_yr
         });
         logsForChart = logs.slice(-6);
-        safeSetStorage(VELOCITY_LOGS_KEY, logs.slice(-12));
+        safeSetStorage(childLogsKey, logs.slice(-12));
       } catch (_) {}
 
       var pts = logsForChart.length ? logsForChart.slice() : [{ date: '출발', curH: prevH }, { date: '오늘', curH: curH }];
@@ -1480,7 +1503,7 @@
 
       outEl.style.display = 'block';
       outEl.innerHTML =
-        '<strong>이번 달 30일 성장속도(cm/yr) &amp; 6개월 누적 궤적 판독 결과</strong><br>' +
+        '<strong>[' + escHtml(activeSibLabel) + '] 이번 달 30일 성장속도(cm/yr) &amp; 누적 궤적 판독 결과</strong><br>' +
         '<div style="margin:8px 0;font-size:15.5px;">' +
           '30일 신장 변화: <strong>' + (res.delta_cm >= 0 ? '+' : '') + Number(res.delta_cm).toFixed(2) + ' cm</strong> · ' +
           '연간 환산 성장속도: <strong>' + Number(res.annualized_cm_yr).toFixed(1) + ' cm/yr</strong> ' +
@@ -1537,10 +1560,10 @@
     }
     var savedProf = null;
     try { savedProf = JSON.parse(safeGetStorage(PROFILE_KEY) || 'null'); } catch (_) {}
-    var realChildName = (savedProf && savedProf.nickname && String(savedProf.nickname).trim()) ? String(savedProf.nickname).trim() : '우리 아이';
+    var realChildName = (savedProf && savedProf.nickname && String(savedProf.nickname).trim()) ? String(savedProf.nickname).trim() : getActiveSiblingLabel();
     var realLogs = [];
     try {
-      var rawL = safeGetStorage(VELOCITY_LOGS_KEY);
+      var rawL = safeGetStorage(getChildVelocityLogsKey());
       realLogs = rawL ? JSON.parse(rawL) : [];
       if (!Array.isArray(realLogs)) realLogs = [];
     } catch (_) {}
@@ -1710,7 +1733,7 @@
             if (vres && vres.authorized) {
               safeSetStorage(PAID_PASS_KEY, {
                 email: mObj.email,
-                tier: vres.tier === 'tier2' ? 'tier2' : 'tier1',
+                tier: vres.tier === 'tier3' ? 'tier3' : (vres.tier === 'tier2' ? 'tier2' : 'tier1'),
                 orderRef: mObj.access_code,
                 verifiedAt: new Date().toISOString()
               });
@@ -1754,7 +1777,7 @@
             syncChoiceCardHighlights();
           }
         }
-        var presetMap = { infant_1: 1, toddler_2_3: 3, child_4_5: 5, elem_low: 8, elem_high: 11 };
+        var presetMap = { infant_1: 1, toddler_2_3: 3, child_4_5: 5, elem_low: 8, elem_high: 11, middle_13_16: 14 };
         var qPreset = String(qs.get('preset') || '').toLowerCase();
         var qAge = parseInt(qs.get('age'), 10);
         if (isNaN(qAge) && presetMap[qPreset]) {
@@ -1976,6 +1999,235 @@
     return true;
   }
 
+  function getActiveSiblingIdx() {
+    var raw = safeGetStorage(ACTIVE_SIBLING_KEY);
+    var n = parseInt(raw || '0', 10);
+    return (isNaN(n) || n < 0 || n >= MAX_SIBLINGS) ? 0 : n;
+  }
+
+  function getKfkSiblings() {
+    var list = [];
+    try {
+      var raw = safeGetStorage(SIBLINGS_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) list = parsed.slice(0, MAX_SIBLINGS);
+      }
+    } catch (_) {}
+    if (!list.length) {
+      var prof = null;
+      try { prof = JSON.parse(safeGetStorage(PROFILE_KEY) || 'null'); } catch (_) {}
+      if (prof && prof.heightCm >= 65) {
+        list.push({
+          label: (prof.nickname && String(prof.nickname).trim()) || '첫째 아이',
+          profile: prof
+        });
+      }
+    }
+    return list;
+  }
+
+  function getActiveSiblingLabel() {
+    var list = getKfkSiblings();
+    var idx = getActiveSiblingIdx();
+    if (list[idx] && list[idx].label) return String(list[idx].label);
+    return idx === 0 ? '첫째 아이' : ('아이 ' + (idx + 1));
+  }
+
+  function getChildVelocityLogsKey(idxOpt) {
+    var idx = (typeof idxOpt === 'number' && idxOpt >= 0) ? idxOpt : getActiveSiblingIdx();
+    return idx === 0 ? VELOCITY_LOGS_KEY : (VELOCITY_LOGS_KEY + '_c' + idx);
+  }
+
+  function syncActiveSiblingRecord(profile) {
+    if (!profile || !profile.heightCm || profile.heightCm < 65) return;
+    var list = getKfkSiblings();
+    var idx = getActiveSiblingIdx();
+    var defaults = ['첫째 아이', '둘째 아이', '셋째 아이', '넷째 아이'];
+    var lbl = (profile.nickname && String(profile.nickname).trim())
+      || (list[idx] && list[idx].label)
+      || defaults[idx]
+      || ('아이 ' + (idx + 1));
+    list[idx] = { label: lbl, profile: profile };
+    safeSetStorage(SIBLINGS_KEY, list.slice(0, MAX_SIBLINGS));
+  }
+
+  function renderKfkSiblingBar(mountId) {
+    if (typeof document === 'undefined') return;
+    var mount = document.getElementById(mountId);
+    if (!mount) return;
+    var paidPass = getVerifiedPaidPass();
+    var isTier3 = Boolean(paidPass && paidPass.tier === 'tier3');
+    var list = getKfkSiblings();
+    var activeIdx = getActiveSiblingIdx();
+    if (activeIdx >= list.length && list.length > 0) activeIdx = 0;
+
+    var pills = list.map(function (item, idx) {
+      var isAct = idx === activeIdx;
+      var ageTxt = '';
+      try {
+        if (item.profile && item.profile.heightCm) {
+          ageTxt = ' (' + Number(item.profile.heightCm).toFixed(1) + 'cm)';
+        }
+      } catch (_) {}
+      return '<button type="button" data-csp-act="kfk-switch-sibling" data-csp-arg="' + idx + '" style="min-height:36px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;border:1.5px solid #2F5241;background:' + (isAct ? '#2F5241' : '#FFFFFF') + ';color:' + (isAct ? '#FFFFFF' : '#2F5241') + ';">' + escHtml((item.label || ('아이 ' + (idx + 1))) + ageTxt) + '</button>';
+    }).join('');
+
+    var addAction = '';
+    if (isTier3) {
+      if (list.length < MAX_SIBLINGS) {
+        addAction = '<button type="button" data-csp-act="kfk-add-sibling" style="min-height:36px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;border:1.5px dashed #92400E;background:#FFFDF7;color:#92400E;">+ 형제자매 추가 (' + list.length + '/' + MAX_SIBLINGS + '명)</button>';
+      } else {
+        addAction = '<span style="font-size:12px;color:#92400E;font-weight:700;">최대 4명 등록 완료</span>';
+      }
+    } else {
+      addAction = '<a href="https://www.latpeed.com/products/88DyN" target="_blank" rel="noopener noreferrer" style="min-height:36px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #D97706;background:#FEF3C7;color:#92400E;display:inline-flex;align-items:center;">+ 형제자매 추가 (3등급 39,000원 · 최대 4명) &rarr;</a>';
+    }
+
+    mount.innerHTML =
+      '<div style="padding:10px 12px;background:#FAF7F2;border:1px solid #DFD7CC;border-radius:10px;">' +
+        '<div style="font-size:12.5px;font-weight:700;color:#2F5241;margin-bottom:7px;">우리 집 아이 프로필 전환 (최대 4명 개별 저장 · 아이별 월간 성장 기록 분리)</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' + pills + addAction + '</div>' +
+      '</div>';
+  }
+
+  function applyProfileToForm(prof) {
+    if (typeof document === 'undefined' || !prof) return;
+    try {
+      var sexRadio = document.querySelector('input[name="child-sex"][value="' + (prof.sex === 'girl' ? 'girl' : 'boy') + '"]');
+      if (sexRadio) sexRadio.checked = true;
+      var byEl = document.getElementById('dob-year');
+      var bmEl = document.getElementById('dob-month');
+      var bdEl = document.getElementById('dob-day');
+      var hEl = document.getElementById('child-height');
+      var wEl = document.getElementById('child-weight');
+      var fEl = document.getElementById('father-height');
+      var mEl = document.getElementById('mother-height');
+      var nickEl = document.getElementById('kfk-stepup-nickname-input');
+      if (byEl && prof.birthYear) byEl.value = String(prof.birthYear);
+      if (bmEl && prof.birthMonth) bmEl.value = String(prof.birthMonth);
+      if (bdEl && prof.birthDay) bdEl.value = String(prof.birthDay);
+      if (hEl && prof.heightCm) hEl.value = String(prof.heightCm);
+      if (wEl) wEl.value = prof.weightRawStr ? String(prof.weightRawStr) : (prof.weightKg ? String(prof.weightKg) : '');
+      if (fEl && prof.fatherCm) fEl.value = String(prof.fatherCm);
+      if (mEl && prof.motherCm) mEl.value = String(prof.motherCm);
+      if (nickEl) nickEl.value = prof.nickname ? String(prof.nickname) : '';
+      syncChoiceCardHighlights();
+      updateStep1AgeReadout();
+      updateStep2MphReadout();
+    } catch (_) {}
+  }
+
+  function switchKfkSibling(idx) {
+    var list = getKfkSiblings();
+    var targetIdx = clamp(parseInt(idx, 10) || 0, 0, Math.max(0, list.length - 1));
+    if (!list[targetIdx] || !list[targetIdx].profile) return;
+    safeSetStorage(ACTIVE_SIBLING_KEY, String(targetIdx));
+    var prof = list[targetIdx].profile;
+    safeSetStorage(PROFILE_KEY, prof);
+    applyProfileToForm(prof);
+    var prevHEl = document.getElementById('kfk-vip-prev-height');
+    if (prevHEl) {
+      var childLogsRaw = safeGetStorage(getChildVelocityLogsKey(targetIdx));
+      var childLogs = [];
+      try { childLogs = childLogsRaw ? JSON.parse(childLogsRaw) : []; } catch (_) {}
+      prevHEl.value = (Array.isArray(childLogs) && childLogs.length && childLogs[childLogs.length - 1].curH)
+        ? Number(childLogs[childLogs.length - 1].curH).toFixed(1)
+        : Number(prof.heightCm || 135).toFixed(1);
+    }
+    var analysis = analyzeGrowthClock(prof);
+    analysis.profile = prof;
+    state.lastAnalysis = analysis;
+    renderScreen3Results(analysis);
+  }
+
+  function addKfkSiblingProfile() {
+    var paidPass = getVerifiedPaidPass();
+    if (!paidPass || paidPass.tier !== 'tier3') {
+      openKfkLatpeedCheckout('tier3');
+      return false;
+    }
+    var list = getKfkSiblings();
+    if (list.length >= MAX_SIBLINGS) {
+      alert('형제자매 프로필은 최대 4명까지 등록할 수 있습니다.');
+      return false;
+    }
+    var nextIdx = list.length;
+    var defaults = ['첫째 아이', '둘째 아이', '셋째 아이', '넷째 아이'];
+    var label = defaults[nextIdx] || ('아이 ' + (nextIdx + 1));
+    var newProf = {
+      sex: 'boy',
+      birthYear: new Date().getFullYear() - 8,
+      birthMonth: 5,
+      birthDay: 15,
+      heightCm: 128.0,
+      weightKg: 27.0,
+      weightRawStr: '',
+      weightEstimated: true,
+      fatherCm: (list[0] && list[0].profile && list[0].profile.fatherCm) || 174.0,
+      motherCm: (list[0] && list[0].profile && list[0].profile.motherCm) || 161.0,
+      nickname: label,
+      parentEmail: (list[0] && list[0].profile && list[0].profile.parentEmail) || (paidPass && paidPass.email) || ''
+    };
+    list.push({ label: label, profile: newProf });
+    safeSetStorage(SIBLINGS_KEY, list.slice(0, MAX_SIBLINGS));
+    safeSetStorage(ACTIVE_SIBLING_KEY, String(nextIdx));
+    safeSetStorage(PROFILE_KEY, newProf);
+    applyProfileToForm(newProf);
+    closeCheckinModal();
+    showScreen(1);
+    showSurveyStep(1);
+    return true;
+  }
+
+  function buildKfkD30GoogleCalUrl(analysis) {
+    var dt = new Date(Date.now() + 30 * 24 * 3600 * 1000);
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    var ymd = dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate());
+    var title = '키즈핏 30일 아침 키 측정 (' + (analysis && analysis.heightCm ? ('이전 ' + analysis.heightCm.toFixed(1) + 'cm') : '월간 성장속도 확인') + ')';
+    var details = '기상 직후 같은 벽면에서 아침 키를 재고 연간 성장속도(cm/yr)를 바로 기록하세요.\n복귀 링크: https://kidsfit.co.kr/#kfk-vip-monthly-checkin';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title)
+      + '&dates=' + ymd + 'T080000/' + ymd + 'T081500&ctz=Asia/Seoul&details=' + encodeURIComponent(details)
+      + '&location=' + encodeURIComponent('https://kidsfit.co.kr/#kfk-vip-monthly-checkin');
+  }
+
+  function downloadKfkD30Ics() {
+    var dt = new Date(Date.now() + 30 * 24 * 3600 * 1000);
+    var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    var ymd = dt.getFullYear() + pad(dt.getMonth() + 1) + pad(dt.getDate());
+    var nowUtc = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    var prevCm = (state.lastAnalysis && state.lastAnalysis.heightCm) ? state.lastAnalysis.heightCm.toFixed(1) + 'cm' : '이전 기록';
+    var ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//KidsFit Korea//D30 Morning Height Check//KO',
+      'BEGIN:VEVENT',
+      'UID:kfk-d30-' + ymd + '@kidsfit.co.kr',
+      'DTSTAMP:' + nowUtc,
+      'DTSTART;TZID=Asia/Seoul:' + ymd + 'T080000',
+      'DTEND;TZID=Asia/Seoul:' + ymd + 'T081500',
+      'SUMMARY:키즈핏 30일 아침 키 측정 (' + prevCm + ' -> 오늘 측정)',
+      'DESCRIPTION:기상 직후 같은 벽면에서 아침 키를 측정하고 연간 성장속도(cm/yr)를 기록해 주세요. 복귀 링크: https://kidsfit.co.kr/#kfk-vip-monthly-checkin',
+      'URL:https://kidsfit.co.kr/#kfk-vip-monthly-checkin',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    try {
+      var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'kidsfit-30day-height-check-' + ymd + '.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (_) {} }, 1500);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   var api = {
     calculateKdcaPercentile: calculateKdcaPercentile,
     computeExactAgeFromDob: computeExactAgeFromDob,
@@ -2002,11 +2254,17 @@
     selectVerbalStageChip: selectVerbalStageChip,
     fillKoreanAverageParents: fillKoreanAverageParents,
     fillStandard6MoGain: fillStandard6MoGain,
-    downloadCustomChildReportPdf: downloadCustomChildReportPdf
+    downloadCustomChildReportPdf: downloadCustomChildReportPdf,
+    switchKfkSibling: switchKfkSibling,
+    addKfkSiblingProfile: addKfkSiblingProfile,
+    downloadKfkD30Ics: downloadKfkD30Ics
   };
 
   global.KfkAtelierApp = api;
   global.openKfkLatpeedCheckout = openKfkLatpeedCheckout;
+  global.switchKfkSibling = switchKfkSibling;
+  global.addKfkSiblingProfile = addKfkSiblingProfile;
+  global.downloadKfkD30Ics = downloadKfkD30Ics;
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;

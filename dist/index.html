@@ -32,15 +32,15 @@
   <meta name="twitter:image" content="https://kidsfit.co.kr/assets/og/og-share-kfk-result.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F5241'/%3E%3Cpath d='M9 21 C13 18, 18 13, 23 9' fill='none' stroke='%23FAF7F2' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='9' r='2.2' fill='%23FAF7F2'/%3E%3C/svg%3E">
-  <link rel="manifest" href="manifest.json?v=20261128sw_4b744c01">
+  <link rel="manifest" href="manifest.json?v=20261128sw_ff9bb8a6">
   <meta name="theme-color" content="#FAF7F2">
-  <link rel="apple-touch-icon" href="samples/apple-touch-icon.png?v=20261128sw_4b744c01">
+  <link rel="apple-touch-icon" href="samples/apple-touch-icon.png?v=20261128sw_ff9bb8a6">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="src/css/style.css?v=20261128sw_4b744c01">
+  <link rel="stylesheet" href="src/css/style.css?v=20261128sw_ff9bb8a6">
 
   <script type="application/ld+json">
   {
@@ -70,8 +70,8 @@
   }
   </script>
 
-  <script src="/assets/csp/inline_2be194f573db.js?v=20261128sw_4b744c01"></script>
-  <script src="/assets/csp/csp-events.js?v=20261128sw_4b744c01"></script>
+  <script src="/assets/csp/inline_2be194f573db.js?v=20261128sw_ff9bb8a6"></script>
+  <script src="/assets/csp/csp-events.js?v=20261128sw_ff9bb8a6"></script>
   <style>
     /* OPTION_A_KFK_COMPACT_SCREEN3 */
     @media (max-width: 640px) {
@@ -96,7 +96,7 @@
     .kfk-yt-context-bar { display: none; margin: 0 0 12px; padding: 11px 14px; border-radius: 10px; background: #EEF3F0; border: 1px solid #B7CEBF; color: #1F3D2F; font-size: 14.5px; font-weight: 700; line-height: 1.55; }
     .kfk-age-chip-wrap { margin: 16px 0 14px; padding: 14px 15px; border-radius: 14px; background: #FFFEFC; border: 1px solid rgba(47,82,65,0.20); box-shadow: 0 1px 2px rgba(35,31,29,0.04), 0 8px 22px -12px rgba(47,82,65,0.10); }
     .kfk-age-chip-label { font-size: 14.5px; font-weight: 700; color: #2F5241; margin: 0 0 10px; letter-spacing: -0.01em; line-height: 1.45; }
-    .kfk-age-chip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .kfk-age-chip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .kfk-age-chip-btn { appearance: none; min-height: 48px; padding: 9px 8px; border-radius: 10px; border: 1.5px solid #2F5241; background: #FAF7F2; color: #2F5241; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; line-height: 1.3; transition-property: background-color, color, border-color, transform; transition-duration: 180ms; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
     .kfk-age-chip-btn:hover, .kfk-age-chip-btn.is-active { background: #2F5241; color: #FAF7F2; }
     .kfk-chip-median-note { margin: 10px 0 0; font-size: 14.5px; color: #3A3430; line-height: 1.55; font-variant-numeric: tabular-nums; }
@@ -140,9 +140,10 @@
           <div id="kfk-screen0-age-chips" class="kfk-age-chip-wrap" aria-label="연령대 원탭 빠른 시작">
             <p class="kfk-age-chip-label">아이 연령대를 누르면 바로 1분 무료 진단이 시작됩니다</p>
             <div class="kfk-age-chip-grid">
-              <button type="button" id="btn-kfk-chip-child" class="kfk-age-chip-btn" data-kfk-age-chip="child_4_5" data-age="5">유아 4~6세</button>
+              <button type="button" id="btn-kfk-chip-child" class="kfk-age-chip-btn" data-kfk-age-chip="child_4_5" data-age="5">유아<br>4~6세</button>
               <button type="button" id="btn-kfk-chip-elem-low" class="kfk-age-chip-btn" data-kfk-age-chip="elem_low" data-age="8">초등 저학년<br>7~9세</button>
               <button type="button" id="btn-kfk-chip-elem-high" class="kfk-age-chip-btn" data-kfk-age-chip="elem_high" data-age="11">초등 고학년<br>10~12세</button>
+              <button type="button" id="btn-kfk-chip-middle" class="kfk-age-chip-btn" data-kfk-age-chip="middle_13_16" data-age="14">중등<br>13~16세</button>
             </div>
             <p id="kfk-chip-median-preview" class="kfk-chip-median-note">
               질병관리청 또래 중간 키 미리보기 · 만 8세 남아 128.1 cm · 여아 127.0 cm (몸무게 몰라도 키만으로 바로 진행)
@@ -160,7 +161,7 @@
 
         <aside class="editorial-opening-art" aria-label="거실 기둥에서 아이 키를 재어 보는 저녁 풍경">
           <figure class="editorial-art-frame">
-            <img src="samples/kfk-warm-story.jpg?v=20261128sw_4b744c01" width="920" height="920" alt="따뜻한 저녁 거실 기둥에 그어 둔 연필 눈금 앞에서 아이의 키를 살펴보는 모습">
+            <img src="samples/kfk-warm-story.jpg?v=20261128sw_ff9bb8a6" width="920" height="920" alt="따뜻한 저녁 거실 기둥에 그어 둔 연필 눈금 앞에서 아이의 키를 살펴보는 모습">
             <figcaption class="editorial-art-caption">
               거실 기둥에 연필로 키를 재어 보던 어느 저녁의 기록
             </figcaption>
@@ -663,7 +664,7 @@
         </div>
 
         <!-- 결과 요약 + 이메일 저장 직하단 컴팩트 1탭 공유 바 (결과 먼저 노출 후 공유 배치) -->
-        <div id="kfk-top-share-bar" class="no-print" style="margin:0 0 14px;padding:8px 10px;background:#FFFFFF;border:1px solid #DFD7CC;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+        <div id="kfk-top-share-bar" class="no-print" style="margin:0 0 12px;padding:8px 10px;background:#FFFFFF;border:1px solid #DFD7CC;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
           <span style="font-size:12.5px;color:#2C2724;font-weight:700;">배우자·지인에게 공유하기:</span>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <button type="button" id="btn-kfk-share-kakao" class="atelier-btn-secondary" style="min-height:36px;padding:4px 10px;font-size:12.5px;border-color:#E5C700;background:#FEE500;color:#191919;font-weight:800;" data-csp-act="dc-share-site" data-share-div="KFK" data-share-mode="kakao" data-share-url="https://kidsfit.co.kr/" data-share-title="키즈핏 — 우리 아이 예상키·또래 백분위 1분 확인" data-share-text="방금 우리 아이 또래 키랑 예상키 확인해 봤는데 1분이면 되고 깔끔하더라. 한번 같이 봐봐">카카오톡 공유</button>
@@ -671,9 +672,21 @@
           </div>
         </div>
 
+        <!-- +30일 아침 키 측정 캘린더 원탭 저장 (재방문 습관 훅 · kidsfit.co.kr/#kfk-vip-monthly-checkin 직귀환) -->
+        <div id="kfk-d30-calendar-reminder" class="no-print" style="margin:0 0 14px;padding:11px 14px;background:#F3F7F4;border:1px solid #B7CEBF;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size:13.5px;color:#1F3D2F;line-height:1.5;">
+            <strong>+30일 아침 키 측정 캘린더 1탭 저장</strong><br>
+            <span style="font-size:12.5px;color:#3A4F43;">한 달 뒤 같은 시간 벽면 측정 알림에 복귀 링크가 자동 저장됩니다.</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" id="btn-kfk-ics-d30" class="atelier-btn-secondary" style="min-height:40px;padding:6px 12px;font-size:12.5px;font-weight:700;border-color:#2F5241;background:#FFFFFF;color:#2F5241;" data-csp-act="kfk-dl-d30-ics">애플·기본 캘린더 (.ics)</button>
+            <a id="btn-kfk-gcal-d30" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%ED%82%A4%EC%A6%88%ED%95%8F+30%EC%9D%BC+%EC%95%84%EC%B9%A8+%ED%82%A4+%EC%B8%A1%EC%A0%95&details=%EB%B3%B5%EA%B7%80+%EB%A7%81%ED%81%AC%3A+https%3A%2F%2Fkidsfit.co.kr%2F%23kfk-vip-monthly-checkin" target="_blank" rel="noopener noreferrer" class="atelier-btn-secondary" style="min-height:40px;padding:6px 12px;font-size:12.5px;font-weight:700;border-color:#2F5241;background:#2F5241;color:#FFFFFF;text-decoration:none;display:inline-flex;align-items:center;">구글 캘린더 저장 &rarr;</a>
+          </div>
+        </div>
+
         <!-- 유료 결제 확인 시 열리는 전체 정밀 리포트 화면 -->
         <div id="kfk-full-unlocked-report" class="full-report-section" style="display: none;" aria-label="열람 중인 정밀 성장·뼈나이 리포트">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
             <span id="full-report-pass-badge" class="atelier-note-label" style="margin: 0;">정밀 성장 리포트 전체 열람</span>
             <div class="no-print" style="display: flex; gap: 8px; flex-wrap: wrap;">
               <button type="button" id="btn-download-kfk-custom-pdf-top" class="atelier-btn-primary" style="min-height: 40px; padding: 8px 16px; font-size: 13.5px; width: auto;" data-csp-click="h_71277b272470">
@@ -684,6 +697,7 @@
               </button>
             </div>
           </div>
+          <div id="kfk-report-sibling-bar" class="no-print" style="margin-bottom: 14px;"></div>
 
           <div id="full-report-ba-summary" class="atelier-readout-box" style="margin-bottom: 20px;"></div>
 
@@ -751,7 +765,7 @@
               <span style="font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;">블러 썸네일</span>
             </div>
             <div style="position:relative;border-radius:6px;overflow:hidden;border:1px solid #DFD7CC;">
-              <img src="/assets/kfk_pdf_p1_blur.png?v=20261128sw_4b744c01" alt="질병관리청 2017 기준 우리 아이 4페이지 정밀 성장 보고서 PDF 1쪽 블러 미리보기" width="780" height="520" loading="lazy" style="display:block;width:100%;max-height:175px;object-fit:cover;object-position:top center;">
+              <img src="/assets/kfk_pdf_p1_blur.png?v=20261128sw_ff9bb8a6" alt="질병관리청 2017 기준 우리 아이 4페이지 정밀 성장 보고서 PDF 1쪽 블러 미리보기" width="780" height="520" loading="lazy" style="display:block;width:100%;max-height:175px;object-fit:cover;object-position:top center;">
               <div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:linear-gradient(180deg, rgba(250,247,242,0.05) 0%, rgba(250,247,242,0.84) 100%);">
                 <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#1B4332;color:#FFFFFF;font-size:12px;font-weight:800;box-shadow:0 4px 10px rgba(27,67,50,0.28);">뼈나이 보정 예상키 &middot; 30일 냉장고 달력 &mdash; 아래 패스에서 즉시 개방</span>
               </div>
@@ -769,6 +783,10 @@
                 2p 무료 샘플 PDF 먼저 보기 &rarr;
               </a>
             </div>
+          </div>
+
+          <div id="kfk-pre-checkout-trust-bar" style="margin:0 0 10px;padding:9px 12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:8px;font-size:13px;font-weight:700;color:#065F46;text-align:center;line-height:1.5;">
+            7일 미열람 전액 환불 보장 &middot; 결제 즉시 6자리 인증코드 1초 자동 발송 &middot; 상업성 제휴 광고 0건
           </div>
 
           <div class="pass-grid-2col" style="grid-template-columns:repeat(auto-fit,minmax(225px,1fr));">
@@ -878,7 +896,7 @@
           <div class="vault-row">
             <div>
               <p class="vault-row-title">둘째 · 우리 아이 수치가 그대로 적힌 『개별 맞춤형 정밀 성장 보고서 PDF』 다운로드</p>
-              <span class="vault-row-masked">아이 키·뼈나이·체중별 단백질/칼슘 정량·90일 맞춤 저녁 처방이 담긴 전용 3쪽 PDF + 17쪽 마스터북</span>
+              <span class="vault-row-masked">아이 키·뼈나이·체중별 단백질/칼슘 정량·90일 저녁 생활 습관 안내가 담긴 4쪽 정밀 보고서 PDF + 17쪽 마스터북</span>
             </div>
             <span class="vault-tier-tag">9,900원 이상 개방</span>
           </div>
@@ -888,7 +906,15 @@
               <p class="vault-row-title">셋째 · 우리 아이 향후 6개월 목표 키(cm) 로드맵 PDF &amp; 매월 성장속도 자동 판독</p>
               <span class="vault-row-masked">현재 키 출발 1~6개월차 기대 신장표가 담긴 맞춤 PDF + 6개월 매달 성장속도(cm/년) 자동 판독</span>
             </div>
-            <span class="vault-tier-tag">19,900원 전용 개방</span>
+            <span class="vault-tier-tag">19,900원 이상 개방</span>
+          </div>
+
+          <div class="vault-row">
+            <div>
+              <p class="vault-row-title">넷째 · 12개월 사계절 형제자매(최대 4명) 통합 관리 &amp; 1년 성장 졸업장 앨범 PDF</p>
+              <span class="vault-row-masked">아이 최대 4명 개별 프로필·월간 성장속도 기록장 전환 + 1년 누적 진료 브리핑 및 성장 졸업장 앨범 PDF</span>
+            </div>
+            <span class="vault-tier-tag">39,000원 전용 개방</span>
           </div>
         </div>
           </div>
@@ -938,7 +964,7 @@
             결제 내역으로 리포트 열기
           </button>
           <button type="button" id="tab-btn-tracker" class="checkin-tab-btn" data-csp-click="h_90758aa2f196">
-            30일 월간 성장 기록장 (2등급)
+            30일 월간 성장 기록장 (2·3등급)
           </button>
         </div>
 
@@ -978,11 +1004,12 @@
           <div id="kfk-restore-feedback" style="display: none; margin-top: 10px; font-size: 14px; font-weight: 500;"></div>
         </div>
 
-        <!-- 탭 2: 2등급(19,900원) 30일 주기 월간 성장속도 판독기 -->
+        <!-- 탭 2: 2등급(19,900원)·3등급(39,000원) 30일 주기 월간 성장속도 판독기 -->
         <div id="pane-vip-tracker" style="display: none;">
-          <p style="margin: 0 0 16px; font-size: 14.5px; line-height: 1.68; color: var(--atelier-muted);">
-            6개월 성장속도 관리 패스(19,900원) 이용 부모님을 위한 한 달 주기 기록장입니다. 한 달 전 아침 키와 오늘 아침 키를 적으시면 질병관리청 기준 연간 성장속도를 판독해 드립니다.
+          <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.68; color: var(--atelier-muted);">
+            2등급 6개월 성장속도 관리 패스(19,900원) 및 3등급 12개월 형제자매 마스터 패스(39,000원 · 최대 4명) 이용 부모님을 위한 한 달 주기 기록장입니다. 한 달 전 아침 키와 오늘 아침 키를 적으시면 질병관리청 기준 연간 성장속도를 판독해 드립니다.
           </p>
+          <div id="kfk-checkin-sibling-bar" style="margin-bottom: 12px;"></div>
           <form data-csp-submit="h_60e69628abab">
             <div class="field-block" style="margin-bottom: 12px;">
               <label class="field-label" for="kfk-vip-checkin-email">학부모님 이메일 주소</label>
@@ -1051,11 +1078,11 @@
     </div>
   </div>
 
-  <script src="src/js/hq_member_crm_client.js?v=20261128sw_4b744c01" defer></script>
-  <script src="src/js/kfk-personalized-pdf.js?v=20261128sw_4b744c01" defer></script>
-  <script src="src/js/kfk-atelier-app.js?v=20261128sw_4b744c01" defer></script>
-  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_4b744c01"></script>
-  <script defer src="/src/js/dc-share-card.js?v=20261128sw_4b744c01"></script>
-  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_4b744c01"></script>
+  <script src="src/js/hq_member_crm_client.js?v=20261128sw_ff9bb8a6" defer></script>
+  <script src="src/js/kfk-personalized-pdf.js?v=20261128sw_ff9bb8a6" defer></script>
+  <script src="src/js/kfk-atelier-app.js?v=20261128sw_ff9bb8a6" defer></script>
+  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_ff9bb8a6"></script>
+  <script defer src="/src/js/dc-share-card.js?v=20261128sw_ff9bb8a6"></script>
+  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_ff9bb8a6"></script>
 </body>
 </html>

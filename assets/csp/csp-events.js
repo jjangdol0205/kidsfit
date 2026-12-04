@@ -297,6 +297,15 @@ return window.KfkAtelierApp.submitEmailForBasicSummary(event);
     "kfk-download-album-pdf": function () {
       if (window.KfkAtelierApp && window.KfkAtelierApp.downloadRealGraduationAlbumPdf) window.KfkAtelierApp.downloadRealGraduationAlbumPdf();
     },
+    "kfk-switch-sibling": function (el) {
+      if (window.KfkAtelierApp && window.KfkAtelierApp.switchKfkSibling) window.KfkAtelierApp.switchKfkSibling(Number(el.getAttribute("data-csp-arg") || 0));
+    },
+    "kfk-add-sibling": function () {
+      if (window.KfkAtelierApp && window.KfkAtelierApp.addKfkSiblingProfile) window.KfkAtelierApp.addKfkSiblingProfile();
+    },
+    "kfk-dl-d30-ics": function () {
+      if (window.KfkAtelierApp && window.KfkAtelierApp.downloadKfkD30Ics) window.KfkAtelierApp.downloadKfkD30Ics();
+    },
     "kfk-select-inapp-seg": function (el) {
       if (window.selectKidsFitInAppSeg) window.selectKidsFitInAppSeg(el.getAttribute("data-csp-arg") || "");
     },
