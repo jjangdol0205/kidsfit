@@ -11,7 +11,7 @@ D:\드림컴퍼니\5사업부\scripts\kfk_hourly_passive_promo.py
 3. [일 1회 고유 임상 노트 발행 (telegra.ph) — 제휴 생링크 0건 & 날짜 오디널 순환]
    - 기존 (len(logs)+hour)%6 루프 버그 및 시간당 도배 제거, 하루 최대 1회 고유 임상 요약만 게시
 4. [네이버 D.I.A.+ / 스마트블록 순수 임상 정보 칼럼 & 2-Step 소셜 스레드 아웃박스 생성]
-   - 쿠팡 파트너스(AF7865143) · 링크프라이스(A100708867) 보존 및 금지어 0건 무결성 검증 상시 수행
+   - 래피드(Latpeed) 순수 유료 3등급(daMaP·_5Nq4·88DyN) 연동 및 제휴·금지어 0건 무결성 검증 상시 수행
 """
 
 from __future__ import annotations
@@ -126,26 +126,47 @@ DAILY_KR_CLINICAL_TOPICS = [
 ]
 
 
+BANNED_KFK_AFFILIATE_TOKENS = (
+    "AF7865143",
+    "A100708867",
+    "coupang-kidsfit",
+    "naver.me/5Jq9LnLT",
+    "linkprice",
+    "lemonsqueezy",
+)
+
+
 def verify_passive_guardrails() -> dict:
-    """순수 유료 2등급(Latpeed daMaP 9,900원 · 7Frck 19,900원) 연동 및 제휴·금지어 0건 검증"""
+    """순수 유료 3등급(Latpeed daMaP 9,900원 · _5Nq4 19,900원 · 88DyN 39,000원) 연동 및 제휴·금지어 0건 검증"""
     idx_html = ROOT_DIR / "index.html"
     latpeed_tier1_ok = False
     latpeed_tier2_ok = False
+    latpeed_tier3_ok = False
     prohibited_found = []
+    affiliate_found = []
 
     if idx_html.exists():
         txt = idx_html.read_text(encoding="utf-8", errors="replace")
+        low = txt.lower()
         if "daMaP" in txt:
             latpeed_tier1_ok = True
-        if "7Frck" in txt:
+        if "_5Nq4" in txt:
             latpeed_tier2_ok = True
+        if "88DyN" in txt:
+            latpeed_tier3_ok = True
         for w in PROHIBITED_WORDS:
             if w in txt:
                 prohibited_found.append(f"{idx_html.name}:prohibited_term")
+        for tok in BANNED_KFK_AFFILIATE_TOKENS:
+            if tok.lower() in low:
+                affiliate_found.append(f"{idx_html.name}:{tok}")
 
     return {
         "latpeed_tier1_daMaP": latpeed_tier1_ok,
-        "latpeed_tier2_7Frck": latpeed_tier2_ok,
+        "latpeed_tier2__5Nq4": latpeed_tier2_ok,
+        "latpeed_tier3_88DyN": latpeed_tier3_ok,
+        "affiliate_tokens_count": len(affiliate_found),
+        "affiliate_details": affiliate_found,
         "prohibited_words_count": len(prohibited_found),
         "prohibited_details": prohibited_found,
     }
@@ -220,13 +241,14 @@ def sync_passive_seo_assets_py() -> None:
         "# 키즈핏 성장 연구소 (KidsFit Korea — https://kidsfit.co.kr)",
         "",
         "> 태어난 날짜까지 헤아린 질병관리청(KDCA 2017) 성장도표 & 병원 뼈나이 경과 시간(Δt) 보정 기반 가정용 소아성장 연구소.",
-        f"> 최종 업데이트: {today_iso} (KST) | 상업성 제휴 광고 없음 · 5단계 성장 시계 진단 및 순수 유료 2등급 리포트·트래커 지원.",
+        f"> 최종 업데이트: {today_iso} (KST) | 상업성 제휴 광고 없음 · 5단계 성장 시계 진단 및 순수 유료 3등급 리포트·트래커 지원.",
         "",
         "## 1. 핵심 진단 및 성장 에세이 아카이브",
         "- 키즈핏 성장 연구소 메인 5단계 성장 시계 진단: https://kidsfit.co.kr/",
         "- 키즈핏 성장 연구소 노트 & 임상 칼럼 아카이브: https://kidsfit.co.kr/qna/",
         "- 단건 정밀 성장·뼈나이 리포트 패스 (9,900원): https://www.latpeed.com/products/daMaP",
-        "- 6개월 월간 성장속도(cm/yr) 자동 판독 패스 (19,900원 · KFK_Paid_VIP): https://www.latpeed.com/stores/7Frck",
+        "- 6개월 월간 성장속도(cm/yr) 자동 판독 패스 (19,900원 · KFK_Paid_VIP): https://www.latpeed.com/products/_5Nq4",
+        "- 12개월 형제·자매 패밀리 풀패스 (39,000원 · KFK_Paid_VIP): https://www.latpeed.com/products/88DyN",
         "",
         f"## 2. 정규 임상 Q&A · 연령별 예상키 계산기 전체 목록 ({len(indexable_qna)}종 정규화 완료)",
     ] + [f"- [{it['title']}]({it['url']})" for it in indexable_qna if it["file"] != "index.html"]
@@ -318,7 +340,7 @@ def build_naver_dia_markdown(topic: dict, canonical_url: str, date_str: str) -> 
             f"**오늘의 키즈핏 성장 연구소 노트 전문 읽기**: {canonical_url}",
             "**다섯 가지 질문으로 읽는 질병관리청 백분위 & 병원 뼈나이(Δt) 진단**: https://kidsfit.co.kr/#kfk-bone-age-interpreter",
             "**[Tier 1 · 9,900원] 단건 정밀 성장·뼈나이 리포트 & 17p 마스터북 PDF**: https://www.latpeed.com/products/daMaP (https://kidsfit.co.kr/#kfk-latpeed-ebook-slot)",
-            "**[Tier 2 · 19,900원] 6개월 월간 성장속도(cm/yr) 자동 판독 패스(KFK_Paid_VIP)**: https://www.latpeed.com/stores/7Frck",
+            "**[Tier 2 · 19,900원] 6개월 월간 성장속도(cm/yr) 자동 판독 패스(KFK_Paid_VIP)**: https://www.latpeed.com/products/_5Nq4",
         ],
         footer_disclaimer=(
             "※ 본 편지는 질병관리청 소아청소년 성장도표 및 학술 문헌에 기반한 키즈핏 성장 연구소의 가정용 안내서이며 의학적 진단을 대신하지 않습니다."
@@ -340,9 +362,15 @@ def main() -> int:
     now_kst = datetime.now(KST)
     date_str = now_kst.strftime("%Y-%m-%d")
 
-    # 1. Verify Latpeed 2-tier & zero-prohibited-word guardrails
+    # 1. Verify Latpeed 3-tier & zero-affiliate / zero-prohibited-word guardrails
     guard = verify_passive_guardrails()
-    if not guard["latpeed_tier1_daMaP"] or not guard["latpeed_tier2_7Frck"] or guard["prohibited_words_count"] > 0:
+    if (
+        not guard["latpeed_tier1_daMaP"]
+        or not guard["latpeed_tier2__5Nq4"]
+        or not guard["latpeed_tier3_88DyN"]
+        or guard["affiliate_tokens_count"] > 0
+        or guard["prohibited_words_count"] > 0
+    ):
         raise RuntimeError(f"KFK Guardrail check failed: {guard}")
 
     # 2. Materialize Korean 5-Portal Prestige Editorial Journal (Daum · Nate · Naver Search) & sync clean feeds
@@ -355,7 +383,8 @@ def main() -> int:
         daum_nate_portal = run_daum_nate_portal_pipeline(date_str=date_str, dry_run=args.dry_run)
     except Exception as exc:
         daum_nate_portal = {"status": "PORTAL_PIPELINE_WARN", "detail": str(exc)[:140]}
-        sync_passive_seo_assets_py()
+        if not args.dry_run:
+            sync_passive_seo_assets_py()
 
     deploy_res = {"status": "SKIPPED_NO_DEPLOY"} if args.no_deploy else deploy_division_live("KFK", dry_run=args.dry_run)
 
@@ -462,20 +491,19 @@ def main() -> int:
         f"2. **오늘 연구소 노트 전문 & 저녁 루틴 표 보기**:\n"
         f"   👉 {canonical_url}?utm_source=naver_blog_owned\n"
         f"3. **단건 정밀 리포트 패스(9,900원 · daMaP) & 6개월 성장속도 자동 판독 패스(19,900원 · KFK_Paid_VIP)**:\n"
-        f"   👉 https://www.latpeed.com/products/daMaP | https://www.latpeed.com/stores/7Frck\n\n"
+        f"   👉 https://www.latpeed.com/products/daMaP | https://www.latpeed.com/products/_5Nq4\n\n"
         f"※ 키즈핏 성장 연구소는 상업성 제휴 배너 없이 질병관리청 성장도표 기반 정밀 판독과 월간 성장속도 추적만 안내합니다.\n"
     )
     mom_cafe_threads_pack = (
         f"# [3040 학부모 공감 스레드 · 단톡방 · 자사 카페(moneyfitlab) 공유용 · {date_str}]\n\n"
         f"{topic['hook_text']}\n\n"
-        f"육퇴 후 아이 잠든 모습 보면서 '우리 애는 또래보다 잘 크고 있나?' 한 번쯤 찾아보게 되시죠 😊\n"
+        f"육퇴 후 아이 잠든 모습 보면서 '우리 애는 또래보다 잘 크고 있나?' 한 번쯤 찾아보게 되시죠.\n"
         f"{topic['summary']}\n\n"
-        f"- 📏 **1분 무료 질병관리청 백분위·예상키 진단**: https://kidsfit.co.kr/?utm_source=mom_community\n"
-        f"- 📖 **오늘의 가정 실천 가이드 원문**: {canonical_url}?utm_source=mom_community\n"
-        f"- 🛍️ **0~3세·4~6세·7~12세 연령별 맞춤 육아템 에디터 큐레이션 (공식 판매처 보러가기 / 혜택가 확인)**:\n"
-        f"  👉 https://kidsfit.co.kr/coupang-kidsfit.html\n"
-        f"  👉 https://naver.me/5Jq9LnLT\n\n"
-        f"※ 공식 홈페이지 및 에디터 큐레이션 링크를 통한 구매 시 공정거래위원회 지침에 따라 일정액의 수수료를 제공받을 수 있습니다.\n"
+        f"- **1분 무료 질병관리청 백분위·병원 뼈나이(Δt) 진단**: https://kidsfit.co.kr/?utm_source=mom_community#kfk-bone-age-interpreter\n"
+        f"- **오늘의 가정 실천 가이드 원문**: {canonical_url}?utm_source=mom_community\n"
+        f"- **단건 정밀 리포트 패스(9,900원 · daMaP) & 6개월 성장속도 자동 판독 패스(19,900원 · KFK_Paid_VIP)**:\n"
+        f"  https://www.latpeed.com/products/daMaP | https://www.latpeed.com/products/_5Nq4\n\n"
+        f"※ 키즈핏 성장 연구소는 상업성 제휴 링크나 영양제 광고 없이 질병관리청 성장도표 기반 정밀 판독과 월간 성장속도 추적만 안내합니다.\n"
     )
     synd_res = dispatch_zero_ban_text_bundle(
         div_code="KFK",
@@ -546,12 +574,13 @@ def main() -> int:
         "daum_nate_portal": daum_nate_portal,
         "naver_status": "한국 5대 포털(네이버 블로그·카페·지식iN · 다음 · 네이트) 무스팸 고급 에디토리얼 일 1회 자동 모드",
     }
-    PROMO_STATUS_PATH.write_text(json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    if not args.dry_run:
+        PROMO_STATUS_PATH.write_text(json.dumps(status_obj, ensure_ascii=False, indent=2), encoding="utf-8")
     print(
-        f"[KFK Zero-Ban v2] Deploy={deploy_res.get('status')} | CanonicalURLs={len(url_map)} | Telegraph={tg_res.get('status')}({telegraph_url}) | "
+        f"[KFK Zero-Ban v3] Deploy={deploy_res.get('status')} | CanonicalURLs={len(url_map)} | Telegraph={tg_res.get('status')}({telegraph_url}) | "
         f"IndexNow={indexnow_res.get('status')}({indexnow_res.get('submitted_count', indexnow_res.get('changed_count', 0))}/{len(url_map)}) | "
         f"WebSub={websub_res.get('status')} | Syndication={synd_res.get('status')} | "
-        f"Guardrails: AF7865143={guard['coupang_AF7865143']}, A100708867={guard['linkprice_A100708867']}"
+        f"Guardrails: daMaP={guard['latpeed_tier1_daMaP']}, _5Nq4={guard['latpeed_tier2__5Nq4']}, 88DyN={guard['latpeed_tier3_88DyN']}, aff={guard['affiliate_tokens_count']}"
     )
     return 0
 

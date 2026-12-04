@@ -10,8 +10,8 @@ D:\드림컴퍼니\5사업부\scripts\kfk_daum_nate_portal_publisher.py
   1. [온사이트 한국 포털 검색 최적화 럭셔리 칼럼 허브 (`qna/editorial-01~10-*.html`)]:
      - 다음(`Daumoa`·`kakaotalk-scrap`·`dg:plink`) 및 네이트(`NATE`·`Cowbot`·`nate:title`) 전용 메타태그 +
        `ScholarlyArticle`·`FAQPage` JSON-LD + 질병관리청(KDCA 2017) 공식 표준키 데이터 테이블 완비.
-     - 하단 조용한 서명형 전환 허브(`#kfk-qna-conversion-hub`: 3초 무료 정회원 + 9,900원 마스터북 PDF
-       `#kfk-latpeed-ebook-slot` + 쿠팡 `AF7865143` · Npay · 링크프라이스 `A100708867` + 공정위 고지).
+     - 하단 조용한 서명형 전환 허브(`#kfk-qna-conversion-hub`: 3초 무료 정회원 + 래피드 순수 유료 3등급
+       `daMaP` 9,900원 · `_5Nq4` 19,900원 · `88DyN` 39,000원, 제휴 링크 0건).
   2. [다음(Daum) 브런치스토리·티스토리·다음카페 서재형 에세이 에디션 자동 생성 & 무팝업 발행]:
      - 네이버 블로그/카페 원고와 단어 중복률(4-gram Jaccard) 0.12 미만의 독립 서재 에세이 문체.
      - `.daum-kakao-headless-profile` 세션 보유 시 일 1회 무팝업(`headless=True`) 자동 발행(2FA/보안문자 우회 금지).
@@ -30,6 +30,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import tempfile
 import time
 from typing import Any, Dict, List, Optional
 
@@ -48,6 +49,7 @@ DIST_DIR = ROOT_DIR / "dist"
 LOGS_DIR = ROOT_DIR / "logs"
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 OUTBOX_ROOT = HQ_ROOT / "text_automation_hq" / "outbox"
+_DEFAULT_OUTBOX_ROOT = OUTBOX_ROOT
 
 DAUM_PROFILE_DIR = ROOT_DIR / ".daum-kakao-headless-profile"
 NATE_PROFILE_DIR = ROOT_DIR / ".nate-headless-profile"
@@ -333,6 +335,22 @@ PRESTIGE_PORTAL_EDITORIAL_SERIES: List[Dict[str, Any]] = [
 
 KOREA_5PORTAL_ROBOTS_TXT = """User-agent: *
 Allow: /
+Disallow: /.git/
+Disallow: /go/
+Disallow: /.env
+Disallow: /api/
+Disallow: /products/
+Disallow: /assets/downloads/*master*
+Disallow: /assets/downloads/*full*
+Disallow: /assets/downloads/*guide*
+Disallow: /jp/downloads/*full*
+
+# AI Crawler Boundary Governance (OWASP A06:2025)
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
 
 # Korean Major Search Portal Crawlers (Naver, Daum/Kakao, Nate/SK Comms, Zum)
 User-agent: Yeti
@@ -371,6 +389,8 @@ Allow: /
 
 User-agent: GPTBot
 Allow: /
+Disallow: /products/
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -389,6 +409,7 @@ Sitemap: https://kidsfit.co.kr/sitemap.xml
 # RSS 2.0: https://kidsfit.co.kr/rss.xml
 # JSON Feed: https://kidsfit.co.kr/feed.json
 # LLMs Guide: https://kidsfit.co.kr/llms.txt
+#DaumWebMasterTool:2f9dcaf7f26a6c3eaaf2ed467b08dcc4523f7af619af66537766447b8951dedc:wRgbLNgPvWQylyHAj1bNag==
 """
 
 
@@ -739,7 +760,7 @@ def build_prestige_editorial_html(item: Dict[str, Any], pub_date: str) -> str:
             <span>래피드(Latpeed) 단건 정밀 리포트 패스 바로가기 (9,900원)</span>
             <span style="color:#2F5241;">&rarr;</span>
           </a>
-          <a href="https://www.latpeed.com/stores/7Frck" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:10px;background:#FAF7F2;border:1px solid #E7E5E0;color:#1C1917;font-size:15px;font-weight:700;text-decoration:none;">
+          <a href="https://www.latpeed.com/products/_5Nq4" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-radius:10px;background:#FAF7F2;border:1px solid #E7E5E0;color:#1C1917;font-size:15px;font-weight:700;text-decoration:none;">
             <span>[Tier 2 · 19,900원] 6개월 월간 성장속도(cm/yr) 자동 판독 패스 (KFK_Paid_VIP)</span>
             <span style="color:#2F5241;">&rarr;</span>
           </a>
@@ -748,7 +769,7 @@ def build_prestige_editorial_html(item: Dict[str, Any], pub_date: str) -> str:
 
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid #E7E5E0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:#78716C;">
         <span>공식 네이버 클립: <a href="https://naver.me/G2YsIdQ1" target="_blank" rel="noopener noreferrer" style="color:#2F5241;text-decoration:underline;">@truthofmarket</a></span>
-        <span>공식 문의·협찬 창구: <a href="mailto:beable9489@gmail.com" style="color:#2F5241;text-decoration:underline;">beable9489@gmail.com</a></span>
+        <span>공식 문의·고객지원: <a href="mailto:help@kidsfit.co.kr" style="color:#2F5241;text-decoration:underline;">help@kidsfit.co.kr</a></span>
       </div>
     </section>
     <!-- KFK_QNA_CONVERSION_HUB_END -->
@@ -783,7 +804,7 @@ def compose_daum_brunch_tistory_edition(item: Dict[str, Any], date_str: str) -> 
         f"- 키즈핏 성장 연구소 노트 이메일 무료 구독 (비밀번호 없음): https://kidsfit.co.kr/#kfk-passwordless-club-box\n"
         f"- 5단계 우리 아이 질병관리청 백분위 & 병원 손목 뼈나이(Δt) 진단: https://kidsfit.co.kr/#kfk-bone-age-interpreter\n"
         f"- [Tier 1 · 9,900원] 단건 정밀 성장·뼈나이 리포트 & 17p 마스터북 PDF: https://www.latpeed.com/products/daMaP\n"
-        f"- [Tier 2 · 19,900원] 6개월 월간 성장속도(cm/yr) 자동 판독 패스(KFK_Paid_VIP): https://www.latpeed.com/stores/7Frck\n"
+        f"- [Tier 2 · 19,900원] 6개월 월간 성장속도(cm/yr) 자동 판독 패스(KFK_Paid_VIP): https://www.latpeed.com/products/_5Nq4\n"
     )
     tone_res = validate_prestige_anti_spam_tone(md, allow_urls=True, require_polite_ending=True)
     return {
@@ -947,13 +968,19 @@ def run_daum_nate_portal_pipeline(
     day = date_str or now_kst.strftime("%Y-%m-%d")
     dt = datetime.strptime(day, "%Y-%m-%d").date()
 
-    # 1. Materialize all 10 Prestige Editorial HTML columns + Korean 5-Portal robots.txt
-    written_htmls = materialize_all_prestige_editorial_htmls(day)
+    # 1-2. Materialize HTML columns + robots.txt + feeds ONLY on live runs (dry_run MUST never mutate repo files!)
+    if dry_run:
+        for _item in PRESTIGE_PORTAL_EDITORIAL_SERIES:
+            _html_doc = build_prestige_editorial_html(_item, day)
+            _tone_chk = validate_prestige_anti_spam_tone(_html_doc, allow_urls=True, require_polite_ending=False)
+            if not _tone_chk["passed"]:
+                raise RuntimeError(f"Editorial HTML guardrail violation in {_item['slug']}: {_tone_chk['violations']}")
+        written_htmls: List[Path] = []
+    else:
+        written_htmls = materialize_all_prestige_editorial_htmls(day)
+        import kfk_hourly_passive_promo as kfk_promo
 
-    # 2. Refresh clean sitemap.xml, rss.xml, feed.json, llms.txt via kfk_hourly_passive_promo helper
-    import kfk_hourly_passive_promo as kfk_promo
-
-    kfk_promo.sync_passive_seo_assets_py()
+        kfk_promo.sync_passive_seo_assets_py()
 
     # 3. Select today's rotating Daum & Nate editions and verify anti-duplicate separation
     item = PRESTIGE_PORTAL_EDITORIAL_SERIES[dt.toordinal() % len(PRESTIGE_PORTAL_EDITORIAL_SERIES)]
@@ -967,8 +994,13 @@ def run_daum_nate_portal_pipeline(
             f"nate={nate_ed['guardrail']}, jaccard={jaccard_dn:.3f}"
         )
 
-    # 4. Write Daum & Nate luxury editions into HQ dated outbox
-    out_dir = OUTBOX_ROOT / day / "KFK"
+    # 4. Write Daum & Nate luxury editions into dated outbox (isolate CLI --dry-run off prod outbox)
+    base_outbox = (
+        Path(tempfile.gettempdir()) / "kfk_dry_run_outbox"
+        if (dry_run and OUTBOX_ROOT == _DEFAULT_OUTBOX_ROOT)
+        else OUTBOX_ROOT
+    )
+    out_dir = base_outbox / day / "KFK"
     out_dir.mkdir(parents=True, exist_ok=True)
     daum_md_path = out_dir / "daum_brunch_tistory_editorial.md"
     nate_md_path = out_dir / "nate_life_momtalk_editorial.md"
@@ -1003,8 +1035,10 @@ def run_daum_nate_portal_pipeline(
             "publish_status": nate_pub["status"],
         },
         "daum_vs_nate_4gram_jaccard": round(jaccard_dn, 4),
+        "dry_run": dry_run,
     }
-    _save_json(PORTAL_STATUS_PATH, result)
+    if not dry_run:
+        _save_json(PORTAL_STATUS_PATH, result)
     return result
 
 

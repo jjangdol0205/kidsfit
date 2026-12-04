@@ -30,9 +30,11 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 import sys
-from typing import Any, Dict, List
+import tempfile
+from typing import Any, Dict, List, Optional
 
 if hasattr(sys.stdout, "reconfigure"):
     try:
@@ -47,6 +49,7 @@ HQ_ROOT = ROOT_DIR.parent
 LOGS_DIR = ROOT_DIR / "logs"
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 OUTBOX_ROOT = HQ_ROOT / "text_automation_hq" / "outbox"
+_DEFAULT_OUTBOX_ROOT = OUTBOX_ROOT
 STATUS_PATH = LOGS_DIR / "kfk_5portal_prestige_status.json"
 
 if str(ROOT_DIR / "scripts") not in sys.path:
@@ -66,6 +69,7 @@ from kfk_naver_editorial_designer import (  # noqa: E402
     build_blog_editorial_package,
     build_cafe_coaching_package,
 )
+_DEFAULT_EDITORIAL_IMG_DIR = EDITORIAL_IMG_DIR
 from kfk_prestige_naver_kin_advisor import (  # noqa: E402
     compose_prestige_kin_advisory,
     run_safe_daily_1x_naver_kin,
@@ -74,7 +78,11 @@ from kfk_prestige_naver_kin_advisor import (  # noqa: E402
 from run_safe_daily_1x_naver_owned import run_safe_daily_1x_naver  # noqa: E402
 
 
-def verify_5portal_anti_duplicate_and_prestige_matrix(date_str: str, seq_seed: int = 1) -> Dict[str, Any]:
+def verify_5portal_anti_duplicate_and_prestige_matrix(
+    date_str: str,
+    seq_seed: int = 1,
+    img_out_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
     """
     동일 날짜에 발행되는 5대 포털(네이버 블로그 · 네이버 카페 · 네이버 지식iN · 다음 · 네이트) 원고의
     ① 스팸 어휘 0건 품격 가드레일과 ② 5x5 상호 4-gram Jaccard 유사도(< 0.12)를 전수 검증합니다.
@@ -82,8 +90,13 @@ def verify_5portal_anti_duplicate_and_prestige_matrix(date_str: str, seq_seed: i
     dt = datetime.strptime(date_str, "%Y-%m-%d").date()
     portal_item = PRESTIGE_PORTAL_EDITORIAL_SERIES[dt.toordinal() % len(PRESTIGE_PORTAL_EDITORIAL_SERIES)]
 
-    blog_pkg = build_blog_editorial_package(seq_seed, out_dir=EDITORIAL_IMG_DIR)
-    cafe_pkg = build_cafe_coaching_package(seq_seed, out_dir=EDITORIAL_IMG_DIR)
+    target_img_dir = img_out_dir or (
+        EDITORIAL_IMG_DIR
+        if EDITORIAL_IMG_DIR != _DEFAULT_EDITORIAL_IMG_DIR
+        else Path(tempfile.gettempdir()) / "kfk_matrix_gate_imgs"
+    )
+    blog_pkg = build_blog_editorial_package(seq_seed, out_dir=target_img_dir)
+    cafe_pkg = build_cafe_coaching_package(seq_seed, out_dir=target_img_dir)
     kin_pkg = compose_prestige_kin_advisory(
         "초4 남아 현재 키 135cm, 아빠 175cm 엄마 162cm인데 뼈나이 10.5세라고 합니다",
         "밤 10시 반쯤 잠드는데 집에서 수면과 영양 루틴을 어떻게 잡아야 할까요?",
@@ -160,10 +173,15 @@ def run_5portal_prestige_orchestration(
     naver_owned_res = run_safe_daily_1x_naver(dry_run=dry_run)
 
     # 4. Naver Knowledge-iN (`kin.naver.com`) Safe 1x/Day Zero-URL Bespoke Clinical Advisory
-    naver_kin_res = run_safe_daily_1x_naver_kin(dry_run=dry_run)
+    naver_kin_res = run_safe_daily_1x_naver_kin(dry_run=dry_run, date_str=day)
 
-    # 5. Write Executive Digest in dated KFK outbox
-    out_dir = OUTBOX_ROOT / day / "KFK"
+    # 5. Write Executive Digest in dated KFK outbox (isolate CLI --dry-run off prod outbox)
+    base_outbox = (
+        Path(tempfile.gettempdir()) / "kfk_dry_run_outbox"
+        if (dry_run and OUTBOX_ROOT == _DEFAULT_OUTBOX_ROOT)
+        else OUTBOX_ROOT
+    )
+    out_dir = base_outbox / day / "KFK"
     out_dir.mkdir(parents=True, exist_ok=True)
     digest_path = out_dir / "kfk_5portal_executive_digest.md"
     digest_md = (
@@ -186,7 +204,10 @@ def run_5portal_prestige_orchestration(
         "daum_and_nate": daum_nate_res,
         "digest_file": str(digest_path),
     }
-    STATUS_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not dry_run:
+        tmp_st = STATUS_PATH.with_suffix(".json.tmp")
+        tmp_st.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        os.replace(tmp_st, STATUS_PATH)
     return summary
 
 

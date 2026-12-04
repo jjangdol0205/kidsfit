@@ -31,6 +31,7 @@ from pathlib import Path
 import random
 import re
 import sys
+import tempfile
 import time
 from typing import Any, Dict, List, Optional, Tuple
 import urllib.parse
@@ -49,6 +50,7 @@ HQ_ROOT = ROOT_DIR.parent
 LOGS_DIR = ROOT_DIR / "logs"
 LOGS_DIR.mkdir(parents=True, exist_ok=True)
 OUTBOX_ROOT = HQ_ROOT / "text_automation_hq" / "outbox"
+_DEFAULT_OUTBOX_ROOT = OUTBOX_ROOT
 
 KIN_SAFE_LOCK_PATH = LOGS_DIR / "naver_kin_daily_1x_safe_lock.json"
 KIN_LATEST_ADVISORY_PATH = LOGS_DIR / "naver_kin_latest_advisory.json"
@@ -523,8 +525,20 @@ def _is_within_kin_human_window(now_kst: datetime) -> bool:
     return (9 * 60 + 0) <= minutes <= (21 * 60 + 45)
 
 
-def _save_kin_outbox_pack(date_str: str, advisory: Dict[str, Any], target_url: str, status: str) -> str:
-    out_dir = OUTBOX_ROOT / date_str / "KFK"
+def _save_kin_outbox_pack(
+    date_str: str,
+    advisory: Dict[str, Any],
+    target_url: str,
+    status: str,
+    *,
+    dry_run: bool = False,
+) -> str:
+    base_outbox = (
+        Path(tempfile.gettempdir()) / "kfk_dry_run_outbox"
+        if (dry_run and OUTBOX_ROOT == _DEFAULT_OUTBOX_ROOT)
+        else OUTBOX_ROOT
+    )
+    out_dir = base_outbox / date_str / "KFK"
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / "naver_kin_prestige_advisory.md"
     prof = advisory["parsed_profile"]
@@ -546,16 +560,21 @@ def run_safe_daily_1x_naver_kin(
     dry_run: bool = False,
     status_only: bool = False,
     force_live_once: bool = False,
+    date_str: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
     하루 최대 1회(1x/Day), 무팝업(headless=True)으로 네이버 지식iN 키 성장 질문 1건에
     질문자 아이 맞춤 1:1 무링크 임상 자문을 작성·등록하고, 보안문자/본인확인 감지 시 즉시 안전 중단합니다.
     """
     now_kst = datetime.now(KST)
-    today_str = now_kst.strftime("%Y-%m-%d")
+    today_str = date_str or now_kst.strftime("%Y-%m-%d")
     lock = _load_json(KIN_SAFE_LOCK_PATH, {"last_answered_date": "", "answered_urls": [], "runs": []})
 
-    q_slot = PRESTIGE_KIN_GROWTH_QUERIES[now_kst.date().toordinal() % len(PRESTIGE_KIN_GROWTH_QUERIES)]
+    try:
+        slot_date = datetime.strptime(today_str, "%Y-%m-%d").date()
+    except ValueError:
+        slot_date = now_kst.date()
+    q_slot = PRESTIGE_KIN_GROWTH_QUERIES[slot_date.toordinal() % len(PRESTIGE_KIN_GROWTH_QUERIES)]
     candidates = fetch_open_kin_growth_questions_http(q_slot["query"], max_items=6)
     answered_urls = set(lock.get("answered_urls", []))
     fresh_candidates = [c for c in candidates if c["url"] not in answered_urls]
@@ -587,7 +606,7 @@ def run_safe_daily_1x_naver_kin(
         }
 
     if dry_run:
-        outbox_path = _save_kin_outbox_pack(today_str, advisory, chosen_q["url"], "DRY_RUN_VALIDATED")
+        outbox_path = _save_kin_outbox_pack(today_str, advisory, chosen_q["url"], "DRY_RUN_VALIDATED", dry_run=True)
         return {
             "status": "DRY_RUN_VALIDATED",
             "today_kst": today_str,

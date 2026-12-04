@@ -28,7 +28,8 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 import sys
-from typing import Any, Dict
+import tempfile
+from typing import Any, Dict, Optional
 import urllib.request
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -61,6 +62,7 @@ from kfk_naver_editorial_designer import (  # noqa: E402
     build_cafe_coaching_package,
     validate_kfk_editorial_pair,
 )
+_DEFAULT_EDITORIAL_IMG_DIR = EDITORIAL_IMG_DIR
 
 # Unicode escapes avoid literal prohibited words anywhere in 5사업부 codebase
 PROHIBITED_TERMS = [
@@ -114,7 +116,7 @@ def _check_naver_session_available() -> Dict[str, Any]:
     }
 
 
-def preview_and_validate_next_owned_posts() -> Dict[str, Any]:
+def preview_and_validate_next_owned_posts(out_dir: Optional[Path] = None) -> Dict[str, Any]:
     """Loads next queued owned Naver Blog (3-set magazine) & Cafe posts without launching any browser and validates guardrails."""
     import publish_3x_daily_blog_and_cafe as naver_pub
 
@@ -122,8 +124,9 @@ def preview_and_validate_next_owned_posts() -> Dict[str, Any]:
     next_blog_seq = int(cursor.get("lastBlogSeq", 30)) + 1
     next_cafe_seq = int(cursor.get("lastCafeSeq", 28)) + 1
 
-    blog_pkg = build_blog_editorial_package(next_blog_seq, out_dir=EDITORIAL_IMG_DIR)
-    cafe_pkg = build_cafe_coaching_package(next_cafe_seq, out_dir=EDITORIAL_IMG_DIR)
+    img_dir = out_dir or EDITORIAL_IMG_DIR
+    blog_pkg = build_blog_editorial_package(next_blog_seq, out_dir=img_dir)
+    cafe_pkg = build_cafe_coaching_package(next_cafe_seq, out_dir=img_dir)
 
     combined = "\n".join(
         [
@@ -194,8 +197,13 @@ def run_safe_daily_1x_naver(
             "cafe_url": lock.get("last_cafe_url", ""),
         }
 
-    # 2. Pre-validate queued content & guardrails before any browser work
-    preview = preview_and_validate_next_owned_posts()
+    # 2. Pre-validate queued content & guardrails before any browser work (dry_run isolates preview PNGs off prod repo)
+    preview_img_dir = (
+        EDITORIAL_IMG_DIR
+        if (not dry_run or EDITORIAL_IMG_DIR != _DEFAULT_EDITORIAL_IMG_DIR)
+        else Path(tempfile.gettempdir()) / "kfk_dry_run_editorial_imgs"
+    )
+    preview = preview_and_validate_next_owned_posts(out_dir=preview_img_dir)
     if not preview["passed"]:
         return {
             "status": "BLOCKED_GUARDRAIL",

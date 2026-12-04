@@ -26,7 +26,7 @@ D:\드림컴퍼니\5사업부\scripts\kfk_naver_editorial_designer.py
 4. D.I.A.+ 상업성 감점 차단 & 수익화 가드레일:
    - 첫 문단 외부링크 노출 0건 (구 top_inflow_box 영구 폐지)
    - 본문 3개 섹션 사이사이에 이미지 3장을 교차 배치한 뒤 맨 하단에만 5단계 성장 시계·뼈나이(Δt) 진단 및
-     순수 유료 2등급(래피드 9,900원 단건 리포트 daMaP / 19,900원 6개월 성장속도 트래커 패스 stores/7Frck · 제휴 0건) 자연 연결
+     순수 유료 3등급(래피드 9,900원 단건 리포트 daMaP / 19,900원 6개월 성장속도 트래커 패스 _5Nq4 / 39,000원 12개월 패밀리 88DyN · 제휴 0건) 자연 연결
    - 금지어 4종 및 해외 PG 문자열 혼입 0건
 ================================================================================
 """
@@ -93,7 +93,7 @@ STUDIO_PURE_PAID_NOTE_KO = (
 
 LATPEED_MASTERBOOK_SLOT_URL = "https://kidsfit.co.kr/#kfk-latpeed-ebook-slot"
 LATPEED_TIER1_URL = "https://www.latpeed.com/products/daMaP"
-LATPEED_TIER2_URL = "https://www.latpeed.com/stores/7Frck"
+LATPEED_TIER2_URL = "https://www.latpeed.com/products/_5Nq4"
 
 # 질병관리청(KDCA) 2017 소아청소년 성장도표 공식 50백분위(중앙값) 공신력 데이터 박스
 KDCA_OFFICIAL_DATA_BOX_KO = (

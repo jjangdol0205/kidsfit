@@ -17,6 +17,41 @@ Disallow: /
 User-agent: Bytespider
 Disallow: /
 
+# Korean Major Search Portal Crawlers (Naver, Daum/Kakao, Nate/SK Comms, Zum)
+User-agent: Yeti
+Allow: /
+
+User-agent: NaverBot
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+User-agent: Daum
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: NATE
+Allow: /
+
+User-agent: Cowbot
+Allow: /
+
+User-agent: NateBot
+Allow: /
+
+User-agent: ZumBot
+Allow: /
+
+# Global Search & AI Grounding Crawlers (Google, Bing/IndexNow, ChatGPT, Perplexity, Claude)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: GPTBot
 Allow: /
 Disallow: /products/
@@ -25,9 +60,18 @@ Disallow: /api/
 User-agent: OAI-SearchBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://kidsfit.co.kr/sitemap.xml
+User-agent: ClaudeBot
+Allow: /
 
+Sitemap: https://kidsfit.co.kr/sitemap.xml
+# Syndication & AI Grounding Feeds:
+# RSS 2.0: https://kidsfit.co.kr/rss.xml
+# JSON Feed: https://kidsfit.co.kr/feed.json
+# LLMs Guide: https://kidsfit.co.kr/llms.txt
 #DaumWebMasterTool:2f9dcaf7f26a6c3eaaf2ed467b08dcc4523f7af619af66537766447b8951dedc:wRgbLNgPvWQylyHAj1bNag==
