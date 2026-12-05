@@ -64,6 +64,22 @@ tr:last-child td{border-bottom:none;}
 .pg-hub-card p{margin:0;font-size:0.86rem;color:var(--muted);line-height:1.55;}
 .pg-ftr{max-width:860px;margin:0 auto;padding:20px 20px 44px;border-top:1px solid var(--line);font-size:0.82rem;color:var(--muted);}
 </style>
+<!-- DC56_MOBILE_ATF_CSS_START -->
+<style>
+@media (max-width:640px){
+  .pg-hdr{padding:8px 12px !important;}
+  .pg-hdr-in{gap:6px !important;}
+  .pg-nav a:not(.pg-cta){display:none !important;}
+  .pg-nav .pg-cta{padding:6px 10px !important;font-size:0.8rem !important;}
+  .pg-main{padding:10px 12px 48px !important;}
+  .pg-crumb,.pg-kicker{display:none !important;}
+  h1{font-size:1.22rem !important;line-height:1.28 !important;margin:0 0 8px !important;}
+  .pg-card{padding:13px !important;margin:0 0 14px !important;}
+  .pg-card h2{font-size:1.02rem !important;margin:0 0 8px !important;}
+  .pg-hub-grid,.pg-prose,.pg-cta-band,.dc-snippet-bottom{content-visibility:auto;contain-intrinsic-size:400px;}
+}
+</style>
+<!-- DC56_MOBILE_ATF_CSS_END -->
 </head>
 <body>
   <header class="pg-hdr">
@@ -78,12 +94,10 @@ tr:last-child td{border-bottom:none;}
   <main class="pg-main">
     <span class="pg-kicker">키즈핏 성장 연구소 &middot; 질병관리청 KDCA 2017 36개 성장곡선 LMS 허브 (만 1~18세 남·여)</span>
     <h1>질병관리청 2017 만 1~18세 평균 키·백분위 LMS 계산기 &amp; 성장 가이드</h1>
-<!-- DC_SEASONAL_HUB_BANNER --><div style="margin:16px 0 20px;padding:16px 20px;background:#2F5241;color:#FFFFFF;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><div><strong style="color:#FDE68A;font-size:1rem;">겨울방학 키성장 골든타임 · 초등 입학 전 뼈나이 시차(Δt) 무료 점검</strong><div style="font-size:0.9rem;color:#ECFDF5;margin-top:2px;">제휴 광고 0건 · 질병관리청 2017 기준 겨울방학 수면·성장속도 병목을 1분 만에 확인하세요.</div></div><a href="/tools/school-ready-growth" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#FDE68A;color:#1F382C !important;font-weight:800;font-size:0.92rem;text-decoration:none;white-space:nowrap;">겨울방학 무료 점검 열기 &rarr;</a></div>
 
     <section class="pg-card" data-kfk-lms-hub="1" aria-label="질병관리청 2017 만 1~18세 남·여 36개 LMS 성장곡선 계산기">
-      <h2>만 1~18세 남·여 36개 질병관리청(KDCA 2017) 공식 LMS 백분위·예상키 계산기</h2>
-      <p style="margin:0 0 14px;font-size:0.92rem;color:#4B5563;">성별·만 나이·추가 개월 수(0~11개월)와 아침 맨발 키를 입력하면 질병관리청 2017 공식 LMS(Box-Cox) 기준으로 정확한 또래 백분위와 부모 키 중심값(MPH) 반영 성인 참고 키를 즉시 계산합니다. (영양제·제휴 광고 0건)</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:12px;">
+      <p style="margin:0 0 8px;font-size:0.84rem;color:#4B5563;">질병관리청 2017 공식 만 1~18세 36곡선 LMS &middot; 0~11개월 보간 &middot; 부모 키 MPH 즉시 계산 (제휴 0건)</p>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px;">
         <div>
           <label for="kfkHubSex" style="display:block;font-size:0.82rem;font-weight:700;color:#0F2C22;margin-bottom:4px;">성별</label>
           <select id="kfkHubSex" data-hub-sex style="width:100%;min-height:46px;padding:8px 10px;border:1.5px solid #CBD5E1;border-radius:8px;font-size:0.95rem;font-weight:700;background:#FFF;">
@@ -108,7 +122,7 @@ tr:last-child td{border-bottom:none;}
           <input id="kfkHubCm" type="number" data-hub-cm class="pg-calc-input" min="55" max="210" step="0.1" value="137.0" style="width:100%;" />
         </div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px;">
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px;">
         <div>
           <label for="kfkHubDad" style="display:block;font-size:0.8rem;font-weight:700;color:#4B5563;margin-bottom:4px;">아빠 키 cm (선택 · MPH 반영)</label>
           <input id="kfkHubDad" type="number" data-hub-dad class="pg-calc-input" min="140" max="210" step="0.5" placeholder="예: 175" style="width:100%;" />
@@ -135,6 +149,21 @@ tr:last-child td{border-bottom:none;}
       </div>
       <p style="margin:12px 0 0;font-size:0.8rem;color:#6B7280;">일차 출처: 질병관리청(KDCA) &middot; 대한소아청소년과학회 『2017 소아청소년 성장도표 해설집』 (만 1~18세 신장 LMS 표준 파라미터)</p>
     </section>
+<!-- DC56_SIBLING_CROSSLINKS_START -->
+<section id="dc-sibling-calc-hub" class="pg-card" style="background:#FFFFFF;border:1.5px solid #D6CEC3;border-radius:14px;padding:16px;margin:14px 0;content-visibility:auto;contain-intrinsic-size:280px;" aria-label="형제 성장 계산기 연결">
+  <h2 style="font-size:1.08rem;color:#0F2C22;margin:0 0 10px;">다음 단계: 뼈나이 시차(&Delta;t) &middot; 성장속도 &middot; 예비초1 계산기 바로 비교</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
+    <a href="/growth-chart/" style="display:block;background:#FAF7F2;border:1px solid #E5E0D5;border-radius:10px;padding:10px 12px;text-decoration:none;color:#0F2C22;font-weight:800;font-size:0.86rem;">만 1~18세 36곡선 LMS 허브 &rarr;<span style="display:block;font-weight:500;font-size:0.76rem;color:#4B5563;margin-top:2px;">개월 수 보간 &middot; 부모 키 MPH 반영</span></a>
+    <a href="/tools/school-ready-growth" style="display:block;background:#FAF7F2;border:1px solid #E5E0D5;border-radius:10px;padding:10px 12px;text-decoration:none;color:#0F2C22;font-weight:800;font-size:0.86rem;">겨울방학 &middot; 예비초1 성장속도 점검 &rarr;<span style="display:block;font-weight:500;font-size:0.76rem;color:#4B5563;margin-top:2px;">연간 성장속도(cm/년) &middot; 수면 병목 체크</span></a>
+    <a href="/growth-chart/bone-age-6month-lag-guide" style="display:block;background:#FAF7F2;border:1px solid #E5E0D5;border-radius:10px;padding:10px 12px;text-decoration:none;color:#0F2C22;font-weight:800;font-size:0.86rem;">뼈나이 시차(&Delta;t) 6개월 보정표 &rarr;<span style="display:block;font-weight:500;font-size:0.76rem;color:#4B5563;margin-top:2px;">예전 손목 엑스레이 오늘 시점 환산</span></a>
+    <a href="/growth-chart/bone-age-1year-fast-height-impact-table" style="display:block;background:#FAF7F2;border:1px solid #E5E0D5;border-radius:10px;padding:10px 12px;text-decoration:none;color:#0F2C22;font-weight:800;font-size:0.86rem;">뼈나이 1년 빠름 여유시간표 &rarr;<span style="display:block;font-weight:500;font-size:0.76rem;color:#4B5563;margin-top:2px;">최종 성인 참고 키 변화 폭 비교</span></a>
+    <a href="/growth-chart/8cm-annual-growth-spurt-check" style="display:block;background:#FAF7F2;border:1px solid #E5E0D5;border-radius:10px;padding:10px 12px;text-decoration:none;color:#0F2C22;font-weight:800;font-size:0.86rem;">1년 8cm 급성장 / 4cm 미만 점검 &rarr;<span style="display:block;font-weight:500;font-size:0.76rem;color:#4B5563;margin-top:2px;">초등 사춘기 신호 &middot; 기록 기준표</span></a>
+    <a href="/#kfk-bone-age-interpreter" style="display:block;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:10px 12px;text-decoration:none;color:#065F46;font-weight:800;font-size:0.86rem;">1분 무료 성장 시계 점검 &rarr;<span style="display:block;font-weight:500;font-size:0.76rem;color:#047857;margin-top:2px;">부모 키 &middot; 뼈나이 &middot; 2p 샘플 PDF</span></a>
+  </div>
+</section>
+<!-- DC56_SIBLING_CROSSLINKS_END -->
+<!-- DC_SEASONAL_HUB_BANNER --><div style="margin:16px 0 20px;padding:16px 20px;background:#2F5241;color:#FFFFFF;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><div><strong style="color:#FDE68A;font-size:1rem;">겨울방학 키성장 골든타임 · 초등 입학 전 뼈나이 시차(Δt) 무료 점검</strong><div style="font-size:0.9rem;color:#ECFDF5;margin-top:2px;">제휴 광고 0건 · 질병관리청 2017 기준 겨울방학 수면·성장속도 병목을 1분 만에 확인하세요.</div></div><a href="/tools/school-ready-growth" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#FDE68A;color:#1F382C !important;font-weight:800;font-size:0.92rem;text-decoration:none;white-space:nowrap;">겨울방학 무료 점검 열기 &rarr;</a></div>
+
 
     <section class="pg-card" aria-label="무료 2p 샘플 PDF 및 3초 이메일 구독">
       <h2>2p 무료 샘플 PDF + 매월 성장속도 기록 메모 받기</h2>
@@ -201,6 +230,7 @@ tr:last-child td{border-bottom:none;}
         <a class="pg-cta-light" href="/">1분 무료 성장 시계 확인하기 &rarr;</a>
         <a class="pg-cta-ghost" href="/assets/downloads/kfk_sample_2p.pdf" target="_blank" rel="noopener">2p 무료 샘플 PDF 보기 &rarr;</a>
       </div>
+      <picture style="display:block;margin-top:12px;"><source srcset="/assets/og/pseo/kfk_hub.webp" type="image/webp" /><img src="/assets/og/pseo/kfk_hub.png" alt="질병관리청 2017 만 1~18세 평균 키 백분위 표 안내" width="1200" height="630" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;display:block;" /></picture>
     </section>
   </main>
   <footer class="pg-ftr">
