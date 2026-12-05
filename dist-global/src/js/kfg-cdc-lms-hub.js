@@ -328,8 +328,8 @@
           btn.style.cssText = 'min-height:40px;padding:6px 8px;border:1px solid #CBD5E1;border-radius:8px;background:#FFFFFF;color:#0F2C22;font-weight:700;font-size:0.78rem;cursor:pointer;text-align:left;';
           btn.textContent = 'Age ' + a + ' ' + (s === 'girl' ? 'Girl' : 'Boy') + ' (' + fmtShortFtIn(lmsA.M) + ')';
           btn.addEventListener('click', function () {
-            sexEl.value = s;
-            ageEl.value = String(a);
+            sexEl.value = btn.getAttribute('data-q-sex') || s;
+            ageEl.value = btn.getAttribute('data-q-age') || '10';
             mosEl.value = '0';
             syncInputsToMedian();
             run();
