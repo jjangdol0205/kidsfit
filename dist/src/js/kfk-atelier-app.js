@@ -1887,6 +1887,66 @@
       });
     }
 
+    // KZN-20261205-06: Screen 0 0-click 3-second free 2p checklist PDF signup (Strict-CSP safe)
+    var quickForm = document.getElementById('kfk-landing-quick-form');
+    if (quickForm && !quickForm._kfkQuickBound) {
+      quickForm._kfkQuickBound = true;
+      quickForm.addEventListener('submit', function (ev) {
+        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+        var emailEl = document.getElementById('kfk-landing-quick-email');
+        var hpEl = document.getElementById('kfk-landing-quick-hp');
+        var errEl = document.getElementById('kfk-landing-quick-error');
+        var doneEl = document.getElementById('kfk-landing-quick-done');
+        var btnEl = document.getElementById('btn-kfk-landing-quick-submit');
+        var email = emailEl ? String(emailEl.value || '').trim().toLowerCase() : '';
+        var hp = hpEl ? String(hpEl.value || '').trim() : '';
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          if (errEl) {
+            errEl.textContent = '2p 성장수첩 체크리스트 PDF를 받으실 이메일 주소를 정확히 입력해 주세요.';
+            errEl.style.display = 'block';
+          }
+          if (emailEl && emailEl.focus) emailEl.focus();
+          return;
+        }
+        if (errEl) errEl.style.display = 'none';
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = '발송 준비 중...';
+        }
+
+        safeSetStorage(EMAIL_UNLOCK_KEY, 'true');
+        try {
+          var prevRaw = safeGetStorage(PROFILE_STORAGE_KEY);
+          var prevObj = prevRaw ? JSON.parse(prevRaw) : {};
+          prevObj.parentEmail = email;
+          safeSetStorage(PROFILE_STORAGE_KEY, JSON.stringify(prevObj));
+        } catch (_) {}
+
+        if (global.DreamCompanyCRM && typeof global.DreamCompanyCRM.registerMember === 'function') {
+          try {
+            global.DreamCompanyCRM.registerMember({
+              div: 'KFK',
+              email: email,
+              nickname: '',
+              segment: 'kfk_landing_quick_2p_kr',
+              notes: 'KFK Screen 0 quick 2p checklist PDF signup',
+              lang: 'ko',
+              website_hp: hp
+            }).catch(function () {});
+          } catch (_) {}
+        }
+
+        quickForm.style.display = 'none';
+        if (doneEl) {
+          doneEl.innerHTML =
+            '<strong>' + escHtml(email) + '</strong> 주소로 2p 성장수첩 체크리스트 PDF 발송이 접수되었습니다.' +
+            '<div style="margin-top:8px;"><a href="/assets/downloads/kfk_sample_2p.pdf" target="_blank" rel="noopener" class="atelier-btn-primary" style="display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:44px;font-size:14px;text-decoration:none;">2p 성장수첩 체크리스트 PDF 지금 바로 열기 &rarr;</a></div>';
+          doneEl.style.display = 'block';
+        }
+      });
+    }
+
     if (wantsAutoStart || hash === '#quiz-section' || hash === '#kfk-bone-age-interpreter' || /^#preset-/i.test(hash)) {
       showScreen(1);
       showSurveyStep(hash === '#kfk-bone-age-interpreter' ? 4 : 1);

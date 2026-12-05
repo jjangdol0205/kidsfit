@@ -466,7 +466,11 @@
         var target = document.querySelector(list[i]);
         if (target && target.parentNode && !target.closest('details')) {
           var box = buildDeliverablesAndFaqEl(c, 'dcPreCheckoutAddons', '');
-          target.parentNode.insertBefore(box, target);
+          if (DIV === 'KFK') {
+            target.parentNode.insertBefore(box, target.nextSibling);
+          } else {
+            target.parentNode.insertBefore(box, target);
+          }
           hydrateVerifiedReviews();
           return true;
         }

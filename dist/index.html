@@ -32,15 +32,15 @@
   <meta name="twitter:image" content="https://kidsfit.co.kr/assets/og/og-share-kfk-result.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F5241'/%3E%3Cpath d='M9 21 C13 18, 18 13, 23 9' fill='none' stroke='%23FAF7F2' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='9' r='2.2' fill='%23FAF7F2'/%3E%3C/svg%3E">
-  <link rel="manifest" href="manifest.json?v=20261128sw_ff9bb8a6">
+  <link rel="manifest" href="manifest.json?v=20261128sw_f06d86f4">
   <meta name="theme-color" content="#FAF7F2">
-  <link rel="apple-touch-icon" href="samples/apple-touch-icon.png?v=20261128sw_ff9bb8a6">
+  <link rel="apple-touch-icon" href="samples/apple-touch-icon.png?v=20261128sw_f06d86f4">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="src/css/style.css?v=20261128sw_ff9bb8a6">
+  <link rel="stylesheet" href="src/css/style.css?v=20261128sw_f06d86f4">
 
   <script type="application/ld+json">
   {
@@ -70,8 +70,8 @@
   }
   </script>
 
-  <script src="/assets/csp/inline_2be194f573db.js?v=20261128sw_ff9bb8a6"></script>
-  <script src="/assets/csp/csp-events.js?v=20261128sw_ff9bb8a6"></script>
+  <script src="/assets/csp/inline_2be194f573db.js?v=20261128sw_f06d86f4"></script>
+  <script src="/assets/csp/csp-events.js?v=20261128sw_f06d86f4"></script>
   <style>
     /* OPTION_A_KFK_COMPACT_SCREEN3 */
     @media (max-width: 640px) {
@@ -157,11 +157,28 @@
               다섯 가지 짧은 질문 &middot; 이메일 입력 없이 기본 백분위 즉시 공개 &middot; 상업성 상품 광고 없음
             </p>
           </div>
+          <!-- KZN-20261205-06: 0-클릭 3초 무료 2p 성장수첩 체크리스트 PDF 수령 (UV->가입 0명 돌파) -->
+          <div id="kfk-landing-quick-signup" style="margin:14px 0 6px;padding:14px 15px;border-radius:12px;background:#F3F8F5;border:1.5px solid #2F5241;">
+            <div style="font-size:12.5px;font-weight:800;color:#2F5241;margin-bottom:4px;">설문 없이 3초 무료 받기 &middot; 비밀번호 없음</div>
+            <p style="margin:0 0 10px;font-size:14px;line-height:1.55;color:#2C2724;">
+              지금 바쁘다면 이메일만 남기고 <strong>2p 성장수첩 체크리스트 PDF</strong>(밤 9시 반 수면&middot;단백질&middot;병원 질문 3가지)를 바로 받아두세요.
+            </p>
+            <div id="kfk-landing-quick-error" class="atelier-error-msg" role="alert"></div>
+            <form id="kfk-landing-quick-form" style="display:flex;flex-direction:column;gap:8px;">
+              <input type="text" id="kfk-landing-quick-hp" name="website_hp" tabindex="-1" autocomplete="off" style="display:none;" aria-hidden="true" />
+              <label for="kfk-landing-quick-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">이메일 주소</label>
+              <input type="email" id="kfk-landing-quick-email" class="atelier-input" style="background:#FFFFFF;min-height:46px;" required placeholder="example@naver.com" autocomplete="email" />
+              <button type="submit" id="btn-kfk-landing-quick-submit" class="atelier-btn-secondary" style="width:100%;min-height:46px;border-color:#2F5241;background:#FFFFFF;color:#2F5241;font-weight:800;">
+                2p 성장수첩 체크리스트 PDF 무료 받기 &rarr;
+              </button>
+            </form>
+            <div id="kfk-landing-quick-done" style="display:none;margin-top:8px;padding:10px 12px;border-radius:8px;background:#FFFFFF;border:1px solid #B7CEBF;font-size:13.5px;line-height:1.55;color:#1F3D2F;"></div>
+          </div>
         </div>
 
         <aside class="editorial-opening-art" aria-label="거실 기둥에서 아이 키를 재어 보는 저녁 풍경">
           <figure class="editorial-art-frame">
-            <img src="samples/kfk-warm-story.jpg?v=20261128sw_ff9bb8a6" width="920" height="920" alt="따뜻한 저녁 거실 기둥에 그어 둔 연필 눈금 앞에서 아이의 키를 살펴보는 모습">
+            <img src="samples/kfk-warm-story.jpg?v=20261128sw_f06d86f4" width="920" height="920" alt="따뜻한 저녁 거실 기둥에 그어 둔 연필 눈금 앞에서 아이의 키를 살펴보는 모습">
             <figcaption class="editorial-art-caption">
               거실 기둥에 연필로 키를 재어 보던 어느 저녁의 기록
             </figcaption>
@@ -1063,11 +1080,11 @@
     </div>
   </div>
 
-  <script src="src/js/hq_member_crm_client.js?v=20261128sw_ff9bb8a6" defer></script>
-  <script src="src/js/kfk-personalized-pdf.js?v=20261128sw_ff9bb8a6" defer></script>
-  <script src="src/js/kfk-atelier-app.js?v=20261128sw_ff9bb8a6" defer></script>
-  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_ff9bb8a6"></script>
-  <script defer src="/src/js/dc-share-card.js?v=20261128sw_ff9bb8a6"></script>
-  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_ff9bb8a6"></script>
+  <script src="src/js/hq_member_crm_client.js?v=20261128sw_f06d86f4" defer></script>
+  <script src="src/js/kfk-personalized-pdf.js?v=20261128sw_f06d86f4" defer></script>
+  <script src="src/js/kfk-atelier-app.js?v=20261128sw_f06d86f4" defer></script>
+  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_f06d86f4"></script>
+  <script defer src="/src/js/dc-share-card.js?v=20261128sw_f06d86f4"></script>
+  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_f06d86f4"></script>
 </body>
 </html>
