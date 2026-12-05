@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US CDC 2000 Child Height Percentile Calculator (Ages 1&ndash;18, 36 LMS Curves) | KISFIT Studio</title>
+  <meta name="description" content="Interactive US CDC 2000 &amp; WHO LMS height percentile calculator covering all 36 Age 1-18 boy &amp; girl curves in ft/in and cm, Mid-Parental Height (MPH), and elapsed bone-age guides.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://kisfitglobal.com/cdc-height-chart/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="US CDC 2000 Child Height Percentile Calculator (Ages 1-18, 36 LMS Curves)">
+  <meta property="og:description" content="Interactive US CDC 2000 &amp; WHO LMS height percentile calculator covering all 36 Age 1-18 boy &amp; girl curves in ft/in and cm, Mid-Parental Height (MPH), and elapsed bone-age guides.">
+  <meta property="og:url" content="https://kisfitglobal.com/cdc-height-chart/">
+  <meta property="og:image" content="https://kisfitglobal.com/assets/og/pseo/kfg_hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "US CDC 2000 Child Height Percentile Calculator & Growth Guides", "description": "Interactive US CDC 2000 & WHO LMS height percentile calculator covering all 36 Age 1-18 boy & girl curves in ft/in and cm.", "url": "https://kisfitglobal.com/cdc-height-chart/", "inLanguage": "en"}, {"@type": "SoftwareApplication", "name": "US CDC 2000 & WHO 36-Curve Child Height Percentile Calculator (Ages 1-18)", "url": "https://kisfitglobal.com/cdc-height-chart/", "applicationCategory": "HealthApplication", "operatingSystem": "Web", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "KISFIT Studio", "url": "https://kisfitglobal.com"}}]}</script>
+  <style>
+:root{--bg:#FAF7F2;--surface:#FFFFFF;--ink:#111827;--body:#374151;--muted:#6B7280;--brand:#0F2C22;--accent:#B45309;--line:#E5E0D5;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter','Noto Sans JP','Pretendard',-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;font-size:17px;line-height:1.75;font-variant-numeric:tabular-nums;}
+.pg-hdr{background:var(--surface);border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:30;}
+.pg-hdr-in{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.pg-brand{font-weight:800;font-size:1.05rem;color:var(--brand);text-decoration:none;letter-spacing:0.02em;}
+.pg-nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:0.88rem;}
+.pg-nav a{color:var(--body);text-decoration:none;font-weight:600;}
+.pg-nav a:hover{color:var(--brand);text-decoration:underline;}
+.pg-nav .pg-cta{background:var(--brand);color:#FAF7F2;padding:7px 13px;border-radius:8px;text-decoration:none;}
+.pg-main{max-width:860px;margin:0 auto;padding:30px 20px 64px;}
+.pg-crumb{font-size:0.82rem;color:var(--muted);margin-bottom:14px;}
+.pg-crumb a{color:var(--brand);text-decoration:none;font-weight:600;}
+.pg-kicker{display:inline-block;font-size:0.75rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--brand);background:#ECFDF5;border:1px solid #A7F3D0;padding:4px 10px;border-radius:999px;margin-bottom:10px;}
+h1{font-family:Georgia,'Shippori Mincho','Nanum Myeongjo',serif;font-size:clamp(1.6rem,3.6vw,2.25rem);line-height:1.3;color:var(--brand);margin:0 0 14px;}
+.pg-summary{background:#ECFDF5;border-left:4px solid var(--brand);border-radius:10px;padding:15px 18px;margin:0 0 24px;font-size:0.98rem;font-weight:600;color:#064E3B;}
+.pg-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 24px;overflow-x:auto;}
+.pg-card h2{font-size:1.22rem;color:var(--brand);margin:0 0 12px;}
+table{width:100%;border-collapse:collapse;font-size:0.92rem;}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;}
+th{background:#FAF7F2;color:var(--brand);font-weight:700;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+.pg-calc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;}
+.pg-calc-input{flex:1 1 180px;min-height:46px;padding:10px 14px;border:1.5px solid #CBD5E1;border-radius:8px;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;}
+.pg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:8px;border:none;background:var(--brand);color:#FAF7F2;font-weight:700;font-size:0.94rem;cursor:pointer;text-decoration:none;}
+.pg-btn-out{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--brand);background:#FFFFFF;color:var(--brand);font-weight:700;font-size:0.94rem;cursor:pointer;text-decoration:none;}
+.pg-calc-out{display:none;background:#FAF7F2;border:1px solid #D6CEC3;border-radius:10px;padding:14px 16px;font-size:0.93rem;line-height:1.68;color:var(--ink);margin-top:8px;}
+.pg-prose p{margin:0 0 16px;color:var(--body);}
+.pg-faq-item{border-top:1px solid var(--line);padding:12px 0;}
+.pg-faq-item:first-of-type{border-top:none;padding-top:2px;}
+.pg-faq-item summary{cursor:pointer;font-weight:700;color:var(--brand);list-style:none;display:flex;justify-content:space-between;gap:10px;}
+.pg-faq-item summary::-webkit-details-marker{display:none;}
+.pg-faq-item p{margin:8px 0 0;font-size:0.93rem;color:var(--body);}
+.pg-cta-band{background:var(--brand);color:#FAF7F2;border-radius:14px;padding:24px;margin:24px 0;display:flex;flex-direction:column;gap:12px;}
+.pg-cta-band h2{margin:0;color:#FAF7F2;font-size:1.3rem;}
+.pg-cta-band p{margin:0;color:#D1FAE5;font-size:0.94rem;}
+.pg-cta-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.pg-cta-light{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:8px;background:#FAF7F2;color:var(--brand);font-weight:800;text-decoration:none;font-size:0.94rem;}
+.pg-cta-ghost{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:8px;border:1.5px solid #A7F3D0;color:#ECFDF5;font-weight:700;text-decoration:none;font-size:0.94rem;}
+.pg-related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px;}
+.pg-related-card{display:block;background:#FAF7F2;border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:0.92rem;line-height:1.45;}
+.pg-related-card:hover{border-color:var(--brand);background:#ECFDF5;}
+.pg-hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px;}
+.pg-hub-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink);}
+.pg-hub-card:hover{border-color:var(--brand);}
+.pg-hub-card h3{margin:6px 0;font-size:1rem;color:var(--brand);line-height:1.4;}
+.pg-hub-card p{margin:0;font-size:0.86rem;color:var(--muted);line-height:1.55;}
+.pg-ftr{max-width:860px;margin:0 auto;padding:20px 20px 44px;border-top:1px solid var(--line);font-size:0.82rem;color:var(--muted);}
+</style>
+</head>
+<body>
+  <header class="pg-hdr">
+    <div class="pg-hdr-in">
+      <a class="pg-brand" href="/">KISFIT Studio</a>
+      <nav class="pg-nav">
+        <a href="/">Free 60s Check</a>
+        <a class="pg-cta" href="/">Start Free 60-Second US CDC Check &rarr;</a>
+      </nav>
+    </div>
+  </header>
+  <main class="pg-main">
+    <span class="pg-kicker">KISFIT Studio &middot; US CDC 2000 + WHO 36-CURVE LMS HUB (AGES 1&ndash;18)</span>
+    <h1>US CDC 2000 Child Height Percentile Calculator &amp; Growth Guides</h1>
+<!-- DC_SEASONAL_HUB_BANNER --><div style="margin:16px 0 20px;padding:16px 20px;background:#1B4332;color:#FFFFFF;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;"><div><strong style="color:#FDE68A;font-size:0.98rem;">Free Winter Break Growth Velocity &amp; Holiday Bedtime Check</strong><div style="font-size:0.88rem;color:#D1FAE5;margin-top:2px;">Check your child's US CDC annualized inches/year pace and sleep reset before January classes.</div></div><a href="/tools/winter-growth-check" style="display:inline-block;padding:10px 18px;border-radius:8px;background:#FDE68A;color:#0F2C22 !important;font-weight:800;font-size:0.9rem;text-decoration:none;white-space:nowrap;">Open Winter Growth Check &rarr;</a></div>
+
+    <section class="pg-card" aria-label="Interactive US CDC 2000 36-Curve Height Percentile Calculator">
+      <h2>Interactive US CDC 2000 &amp; WHO LMS Calculator (Ages 1&ndash;18 Boys &amp; Girls)</h2>
+      <p style="margin:0 0 12px;font-size:0.92rem;color:#4B5563;">Toggle between US feet/inches and centimeters, select exact age in years and months, and optionally add both parents&apos; heights for Tanner Mid-Parental Height (MPH) and projected adult stature. Zero supplement ads.</p>
+      <div data-kfg-lms-hub="1" data-sex="boy" data-age="10"></div>
+      <p style="margin:12px 0 0;font-size:0.8rem;color:#6B7280;">Primary Official Sources: US Centers for Disease Control and Prevention (CDC 2000 LMS Growth Charts, ages 2&ndash;20) &amp; WHO Child Growth Standards (12&ndash;24 months).</p>
+    </section>
+
+    <div class="pg-summary">Interactive 36-curve US CDC 2000 LMS calculator plus age-by-age standing-height tables (ft/in &amp; cm), mid-parental target formulas, elapsed bone-age guides, and calm sleep habits.</div>
+    <div class="pg-hub-grid">
+      <a class="pg-hub-card" href="/cdc-height-chart/boy-age-4-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 4 BOYS</span><h3>4-Year-Old Boy Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 4-year-old boy is 3&#x27; 4.3&quot; (102.3 cm), with the middle 50% spanning 3&#x27; 3.2&quot; to 3&#x27; 5.4&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/girl-age-4-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 4 GIRLS</span><h3>4-Year-Old Girl Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 4-year-old girl is 3&#x27; 3.6&quot; (100.7 cm), with the middle 50% spanning 3&#x27; 2.5&quot; to 3&#x27; 4.8&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/boy-age-6-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 6 BOYS</span><h3>6-Year-Old Boy Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 6-year-old boy is 3&#x27; 9.5&quot; (115.5 cm), with the middle 50% spanning 3&#x27; 8.2&quot; to 3&#x27; 10.8&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/girl-age-6-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 6 GIRLS</span><h3>6-Year-Old Girl Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 6-year-old girl is 3&#x27; 9.3&quot; (115.0 cm), with the middle 50% spanning 3&#x27; 8.0&quot; to 3&#x27; 10.6&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/boy-age-8-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 8 BOYS</span><h3>8-Year-Old Boy Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 8-year-old boy is 4&#x27; 2.4&quot; (128.0 cm), with the middle 50% spanning 4&#x27; 0.9&quot; to 4&#x27; 3.9&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/girl-age-8-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 8 GIRLS</span><h3>8-Year-Old Girl Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 8-year-old girl is 4&#x27; 2.3&quot; (127.8 cm), with the middle 50% spanning 4&#x27; 0.8&quot; to 4&#x27; 3.9&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/boy-age-10-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 10 BOYS</span><h3>10-Year-Old Boy Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 10-year-old boy is 4&#x27; 6.6&quot; (138.8 cm), with the middle 50% spanning 4&#x27; 5.0&quot; to 4&#x27; 8.3&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/girl-age-10-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 10 GIRLS</span><h3>10-Year-Old Girl Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 10-year-old girl is 4&#x27; 6.5&quot; (138.4 cm), with the middle 50% spanning 4&#x27; 4.8&quot; to 4&#x27; 8.2&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/boy-age-12-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 12 BOYS</span><h3>12-Year-Old Boy Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 12-year-old boy is 4&#x27; 10.7&quot; (149.1 cm), with the middle 50% spanning 4&#x27; 8.8&quot; to 5&#x27; 0.6&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/girl-age-12-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 12 GIRLS</span><h3>12-Year-Old Girl Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 12-year-old girl is 4&#x27; 11.5&quot; (151.2 cm), with the middle 50% spanning 4&#x27; 9.7&quot; to 5&#x27; 1.3&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/boy-age-14-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 14 BOYS</span><h3>14-Year-Old Boy Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 14-year-old boy is 5&#x27; 4.5&quot; (163.8 cm), with the middle 50% spanning 5&#x27; 2.3&quot; to 5&#x27; 6.7&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/girl-age-15-height-chart"><span class="pg-kicker">US CDC 2000 REFERENCE · AGE 15 GIRLS</span><h3>15-Year-Old Girl Height Chart (US CDC 2000 Percentiles in ft/in &amp; cm)</h3><p>The US CDC 2000 median height for a 15-year-old girl is 5&#x27; 3.7&quot; (161.8 cm), with the middle 50% spanning 5&#x27; 2.0&quot; to 5&#x27; 5.4&quot;.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/mid-parental-height-vs-cdc-curve"><span class="pg-kicker">FAMILY HEIGHT REFERENCE · US CDC 2000</span><h3>Mid-Parental Target Height vs US CDC Growth Curve: How Parents Read Both</h3><p>Mid-parental height sets your family&#x27;s inherited center (±3.3 inches), while the US CDC curve tracks where your child stands today.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/bone-age-gap-time-lag-guide"><span class="pg-kicker">BONE-AGE RUNWAY REFERENCE</span><h3>How to Read a Past Wrist Bone-Age X-Ray Months Later (Time-Lag Δt Guide)</h3><p>A wrist bone-age reading taken 9 months ago no longer matches today&#x27;s growth plates; adding elapsed calendar months (Δt) updates your runway estimate.</p></a>
+      <a class="pg-hub-card" href="/cdc-height-chart/open-mouth-sleep-routine-height"><span class="pg-kicker">EVENING HABIT GUIDE · ZERO SUPPLEMENT ADS</span><h3>9:30 PM Bedtime, Nasal Breathing, and Quiet Evening Growth Habits</h3><p>Deep early-night sleep supports natural childhood recovery; calming lights 40 minutes before bed and checking stuffy mouth-breathing beat pricey powders.</p></a>
+    </div>
+    <section class="pg-cta-band">
+      <h2>Check Your Child&#x27;s Exact-Day US CDC Curve &amp; Family Midpoint (Free)</h2>
+      <p>Five gentle questions, zero supplement ads, zero email wall to view your child&#x27;s baseline reading.</p>
+      <div class="pg-cta-actions">
+        <a class="pg-cta-light" href="/">Start Free 60-Second US CDC Check &rarr;</a>
+        <a class="pg-cta-ghost" href="/assets/downloads/kfg_sample_2p.pdf" target="_blank" rel="noopener">Free 2-Page Sample PDF &rarr;</a>
+      </div>
+    </section>
+  </main>
+  <footer class="pg-ftr">
+    <p style="margin:0;">KISFIT Studio is a 100% automated, non-medical educational reference built on public US CDC 2000 growth tables for adult parents (18+). &middot; Updated 2026-12-05</p>
+  </footer>
+  <script defer src="/src/js/kfg-cdc-lms-hub.js?v=20261205lms"></script>
+</body>
+</html>
